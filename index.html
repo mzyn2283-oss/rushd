@@ -1,0 +1,2406 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5f52">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="رُشد">
+<meta name="application-name" content="رُشد">
+<title>أكاديمية رُشد — برنامج تدريب شخصي</title>
+<style>
+:root{
+  --bg:#f6f3ec; --card:#ffffff; --ink:#17211f; --muted:#5d6b66;
+  --line:#e3ded2; --brand:#0f5f52; --brand-2:#12796a; --gold:#b98a2e;
+  --soft:#e8f1ee; --warn:#8a5a00;
+  --r:18px; --shadow:0 2px 10px rgba(23,33,31,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,sans-serif;
+  font-size:16px; line-height:1.75; direction:rtl;
+  padding-bottom:84px;
+}
+.app{max-width:520px;margin:0 auto;padding:0 14px}
+header.top{
+  position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--brand),var(--brand-2));
+  color:#fff;padding:14px 14px 12px;border-radius:0 0 22px 22px;box-shadow:var(--shadow);
+}
+header.top .row{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:19px}
+.brandname{font-size:19px;font-weight:700;letter-spacing:.3px}
+.brandsub{font-size:12px;opacity:.85;margin-top:-4px}
+.searchbox{margin-top:10px;max-width:520px;margin-inline:auto}
+.searchbox input{
+  width:100%;border:0;border-radius:14px;padding:11px 14px;font:inherit;font-size:14px;
+  background:rgba(255,255,255,.16);color:#fff;outline:none
+}
+.searchbox input::placeholder{color:rgba(255,255,255,.72)}
+h2.sec{font-size:16px;margin:22px 2px 10px;color:var(--brand);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card + .card{margin-top:12px}
+.hero{background:linear-gradient(160deg,#0f5f52,#177a68);color:#fff;border:0}
+.hero .big{font-size:26px;font-weight:700;margin:2px 0 4px}
+.hero p{margin:6px 0 0;font-size:14px;opacity:.92}
+.progressbar{height:9px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin-top:14px}
+.progressbar > i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.meta{font-size:12.5px;color:var(--muted)}
+.hero .meta{color:rgba(255,255,255,.85)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start}
+.tile .ico{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:0 0 auto;font-size:17px}
+.tile b{font-size:14px;display:block}
+.tile span{font-size:12px;color:var(--muted);display:block;margin-top:2px;line-height:1.5}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.mod h3{margin:0 0 2px;font-size:15.5px;color:var(--brand)}
+.mod .meta{margin-bottom:8px}
+.lesson-row{display:flex;gap:11px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.lesson-row:first-of-type{border-top:0}
+.lesson-row .num{width:26px;height:26px;border-radius:9px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:700;flex:0 0 auto}
+.lesson-row.done .num{background:var(--brand);color:#fff}
+.lesson-row .t{flex:1;min-width:0}
+.lesson-row .t b{font-size:14.5px;font-weight:600;display:block}
+.lesson-row .t small{color:var(--muted);font-size:12px}
+.chev{color:#b9b3a4;font-size:18px}
+.pill{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--brand);font-weight:600}
+.pill.gold{background:#fbf2df;color:var(--warn)}
+.lesson-body h1{font-size:21px;line-height:1.5;margin:6px 0 6px}
+.block{margin-top:16px}
+.block h4{margin:0 0 6px;font-size:14px;color:var(--brand)}
+.block p{margin:0 0 8px;font-size:15px}
+.block ol,.block ul{margin:0;padding-inline-start:20px}
+.block li{margin-bottom:7px;font-size:14.5px}
+.quote{border-inline-start:4px solid var(--gold);background:#fdfaf2;padding:10px 12px;border-radius:0 12px 12px 0;font-size:14px}
+textarea{
+  width:100%;min-height:110px;border:1px solid var(--line);border-radius:14px;padding:12px;
+  font:inherit;font-size:14.5px;background:#fcfbf7;resize:vertical;outline:none;line-height:1.7
+}
+textarea:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(18,121,106,.12)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:14px;
+  padding:12px 18px;font:inherit;font-weight:700;font-size:15px;background:var(--brand);color:#fff;cursor:pointer
+}
+.btn.block{width:100%;margin-top:10px}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn.small{padding:8px 12px;font-size:13px;border-radius:11px}
+.btn:active{transform:translateY(1px)}
+.saved{font-size:12.5px;color:var(--brand);margin-top:6px;min-height:18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.q p.stem{font-weight:600;margin:0 0 10px;font-size:15px}
+.opt{display:block;width:100%;text-align:right;border:1px solid var(--line);background:#fcfbf7;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;margin-bottom:8px;cursor:pointer}
+.opt.ok{background:#e7f4ee;border-color:#8ec9b3}
+.opt.no{background:#fdeceb;border-color:#e6a9a3}
+.q .why{font-size:13px;color:var(--muted);margin:4px 0 0;display:none}
+.q .why.show{display:block}
+.stat{display:flex;gap:10px;text-align:center}
+.stat > div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:20px;color:var(--brand)}
+.stat span{font-size:11.5px;color:var(--muted)}
+.ans{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:14px;white-space:pre-wrap}
+.ans:first-child{border-top:0;margin-top:0;padding-top:0}
+.src{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.src b{font-size:14px;display:block}
+.src small{color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
+.src a{display:block;color:var(--brand);font-size:11.5px;overflow-wrap:anywhere;text-decoration:none;margin-top:6px}
+.mico{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--brand);font-size:12.5px;font-weight:700;font-style:normal;margin-inline-end:6px;vertical-align:-4px}
+.note{background:#fdf7e6;border:1px solid #eddfb8;border-radius:14px;padding:12px;font-size:13px;color:#5c4a17;line-height:1.7}
+nav.tabs{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);
+}
+nav.tabs .inner{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{
+  background:none;border:0;font:inherit;font-size:10px;color:var(--muted);white-space:nowrap;
+  padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer
+}
+nav.tabs button .i{line-height:1;display:block;height:20px}
+nav.tabs .i svg{width:20px;height:20px;display:block}
+nav.tabs button.active{color:var(--brand);font-weight:700}
+.empty{text-align:center;color:var(--muted);font-size:14px;padding:26px 10px}
+.foot{text-align:center;font-size:11.5px;color:#9a9484;margin:22px 0 8px}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#111614;--card:#18201e;--ink:#e9efec;--muted:#9aada6;--line:#273230;--soft:#1e2b28;--shadow:none}
+  body{background:var(--bg)}
+  textarea,.opt{background:#131b19}
+  .quote{background:#1b2320}
+  .note{background:#241f10;border-color:#3a3115;color:#e3d5a6}
+  nav.tabs{background:rgba(17,22,20,.96)}
+  .btn.ghost{background:var(--card)}
+}
+
+/* أكاديمية */
+.rowline{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.urow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.urow .t{flex:1;min-width:0}
+.urow .t b{font-size:14.5px;display:block}
+.urow .t small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.unitblock{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.unitblock:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+.uhead{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.uhead b{font-size:14.5px}
+.uhead .meta{margin-inline-start:auto}
+.lesson-row.exam .num{background:#fbf2df;color:var(--warn)}
+.lesson-row.exam.done .num{background:var(--brand);color:#fff}
+.opt[disabled]{cursor:default;opacity:1;color:var(--ink);-webkit-text-fill-color:currentColor}
+div.opt{cursor:default}
+
+html{scroll-padding-top:104px}
+h2.sec,.mod,.unitblock,.q{scroll-margin-top:104px}
+
+</style>
+<style>
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.meter{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.meter b{font-size:12.5px;display:block;margin-bottom:6px;color:var(--muted);font-weight:600}
+.meter i{display:block;height:7px;border-radius:99px;background:var(--soft);overflow:hidden}
+.meter i>s{display:block;height:100%;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:#e7f4ee;color:#0f5f52;border:1px solid #bfdccf}
+.chip.dn{background:#fdeceb;color:#a33b32;border-color:#e6a9a3}
+.clock{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <div class="logo">رُ</div>
+    <div>
+      <div class="brandname">أكاديمية رُشد</div>
+      <div class="brandsub">برنامج تدريب شخصي · نسخة خاصة</div>
+    </div>
+  </div>
+  <div class="searchbox"><input id="q" type="search" placeholder="ابحث في المنهج…"></div>
+</header>
+<main class="app" id="view"></main>
+<nav class="tabs">
+  <div class="inner">
+    <button data-tab="home" data-go="#/home"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/></svg></span>الرئيسية</button>
+    <button data-tab="curriculum" data-go="#/curriculum"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5.5 5A1.5 1.5 0 0 1 7 3.5h11.5v17H7A1.5 1.5 0 0 1 5.5 19z"/><path d="M9 3.5v17"/></svg></span>المنهج</button>
+    <button data-tab="training" data-go="#/training"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 20l4.2-1L18.4 8.8a2.1 2.1 0 0 0-3-3L5.2 16z"/><path d="M13.6 7.6l3 3"/></svg></span>التدريب</button>
+    <button data-tab="progress" data-go="#/progress"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19.5h16"/><path d="M7.5 19.5v-5"/><path d="M12 19.5V8.5"/><path d="M16.5 19.5v-8"/></svg></span>تقدّمي</button>
+    <button data-tab="sources" data-go="#/sources"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.3 4.5 4.3v13.4c3 0 5.5.7 7.5 2.2 2-1.5 4.5-2.2 7.5-2.2V4.3c-3 0-5.5.7-7.5 2.2z"/><path d="M12 6.5v13.4"/></svg></span>المصادر</button>
+  </div>
+</nav>
+<script>
+// بيانات الدروس — الجزء الأول (الوحدات 1-3). محتوى أصلي، مستوحى من مصادر موثقة مذكورة في شاشة "المصادر".
+const MODULES_A = [
+  {
+    id: "lead",
+    title: "القيادة واتخاذ القرار",
+    icon: "🧭",
+    about: "القيادة كتأثير ومسؤولية، والقرار كخطوات مكتوبة.",
+    lessons: [
+      {
+        id: "l1",
+        title: "القيادة تأثير، مش منصب",
+        mins: 4,
+        idea: "أقرب تعريف للقيادة إنها تأثير في ناس عشان يوصلوا هدف مشترك. التأثير ده بيتكوّن من تلات حاجات: هدف واضح، واتجاه واضح (مين بيعمل إيه وامتى)، ودافع حقيقي عند الناس. الأدبيات العسكرية المتاحة للعامة بتلخّصها كده: توجيه، وتوجّه، وتحفيز. المنصب بيديك صلاحية، لكن القيادة بتتبني بالثقة، والثقة بتتبني بالوضوح والعدل مش بالصوت العالي.",
+        example: "مهندس في ورشة مش بيدّي أوامر. بيشرح لكل واحد ليه شغله مهم وامتى محتاجينه، فالناس بقت تيجي تسأله قبل ما تتحرك.",
+        steps: [
+          "اكتب الهدف المشترك في جملة واحدة مفهومة لأي حد.",
+          "قول لكل واحد دوره وليه الدور ده مهم للهدف.",
+          "اسأل عن العوائق واسمع قبل ما تدّي توجيه."
+        ],
+        exercise: "اختار موقف إنت فيه مسؤول عن ناس (شغل، بيت، فريق). اكتب الهدف المشترك في جملة، وبعدين اكتب لكل شخص دوره وليه مهم.",
+        hint: "لو مش لاقي كلام تقوله لكل واحد، فالمشكلة في وضوح الهدف عندك مش عندهم.",
+        takeaway: "الناس بتتبع اللي بيوضّح لها «ليه»، مش اللي بيصرخ أعلى.",
+        credit: "مستوحى من مفهوم القيادة في ADP 6-22 (الجيش الأمريكي، منشور متاح للعامة)."
+      },
+      {
+        id: "l2",
+        title: "قرار في خمس خطوات",
+        mins: 6,
+        idea: "أغلب القرارات الغلط مش بسبب نقص المعلومات، لكن لأننا بنحدد المشكلة غلط أو بنشوف حل واحد بس. الخمس خطوات: عرّف المشكلة بجملة، اطلع ٣ بدائل على الأقل، اكتب الدليل اللي بيدعم كل بديل، احسب تكلفة الغلط لو حصل، وحدد تاريخ تراجع فيه على القرار. الخطوة الأخيرة هي اللي بتفرّق بين قرار وشعار.",
+        example: "بدل سؤال «أغيّر شغلي ولا لأ؟»، المشكلة الحقيقية «دخلي مش مكفي مصاريف البيت»، وده بيفتح بدائل زي زيادة ساعات، أو مهارة جديدة، أو نقل أرخص.",
+        steps: [
+          "المشكلة في جملة واحدة بدون حل جواها.",
+          "٣ بدائل على الأقل، منهم واحد مش عاجبك.",
+          "الدليل، وتكلفة الغلط، وتاريخ المراجعة."
+        ],
+        exercise: "خد قرار معلّق عندك وطبّق الخمس خطوات واكتبهم هنا بالترتيب.",
+        hint: "البديل التالت هو اللي بيطلع أنضج فكرة غالباً، لأن أول بديلين بيكونوا ردود فعل.",
+        takeaway: "القرار المكتوب بيتشاف تاني، والقرار اللي في دماغك بيتبرر لوحده.",
+        credit: "قواعد تحليل قرار شائعة في إدارة الأعمال؛ لا يمثل أي جهة رسمية."
+      },
+      {
+        id: "l3",
+        title: "المهمة والناس والوقت",
+        mins: 4,
+        idea: "أي مهمة بتقف لواحد من تلات: الهدف مش مفهوم، أو الناس مش متوزعة صح، أو الوقت مش محسوب. قبل ما تبدأ، حدد مين بيعمل إيه، وإيه اللي ممكن يتأجل، وإيه اللي مش هيتعمل خالص. قول «مش هيتعمل» بصراحة أنضف من إنك تسيب كل حاجة مفتوحة.",
+        example: "فريق مستلم ٥ مهام في يوم. القائد بيسأل: أنهي واحدة لو اتأجلت مش هتضر؟ ويعلن التأجيل قبل ما يبدأ، مش بعد ما يفشل.",
+        steps: [
+          "رتّب المهام: لازم النهاردة، ممكن بكرة، مش ضروري.",
+          "حدد لكل مهمة شخص واحد مسؤول (مش «الفريق»).",
+          "أعلن اللي هيتأجل، وليه، وامتى هيرجع."
+        ],
+        exercise: "اكتب مهامك أو مهام فريقك هذا الأسبوع في التلات خانات، وحدد المسؤول عن كل واحدة.",
+        hint: "لو أكتر من واحدة في خانة «لازم النهاردة»، غالباً مفيش ترتيب حقيقي.",
+        takeaway: "الأولويات بتظهر في اللي اتأجل، مش في اللي اتقال.",
+        credit: "مبادئ إدارة مهام عامة."
+      }
+    ]
+  },
+  {
+    id: "psy",
+    title: "علم النفس",
+    icon: "🧠",
+    about: "إزاي بنفكر، وإزاي بنغلط بنفس الطريقة كل مرة.",
+    lessons: [
+      {
+        id: "l4",
+        title: "تفكير سريع وتفكير بطيء",
+        mins: 5,
+        idea: "الدماغ بياخد قرارات كتير أوتوماتيك وبسرعة، وده مفيد، لكنه بيستخدم اختصارات بتوقعنا في أخطاء متكررة. البحث في اتخاذ القرار بيوصف نمطين: سريع حدسي، وبطيء محلل. المشكلة إن السريع بيرد الأول وبيدّي إحساس بالثقة أكبر من حجم الدليل اللي معاه.",
+        example: "في مقابلة أو أول لقاء، بتكوّن رأي في ثواني، وبعد كده بتدوّر على أسباب تدعم الرأي ده.",
+        steps: [
+          "لما تحس بيقين سريع، اسأل: إيه الدليل الفعلي؟",
+          "خد وقفة قبل أي قرار مش راجع (فلوس، كلام، ارتباط).",
+          "اكتب الحكم السريع، وبعده الحكم بعد التفكير، وقارن."
+        ],
+        exercise: "اكتب ٣ أحكام سريعة حكمتها النهاردة على ناس أو مواقف، ومع كل واحد الدليل الحقيقي اللي عندك.",
+        hint: "لو الدليل «حسّيت»، ده مش دليل، ده انطباع يستاهل يتفحص.",
+        takeaway: "الحدس بداية كويسة للتحليل، مش نهايته.",
+        credit: "مستوحى من أعمال كانيمان وتفيرسكي في الحكم واتخاذ القرار."
+      },
+      {
+        id: "l5",
+        title: "دوّر على اللي يخالفك",
+        mins: 5,
+        idea: "إحنا بندور على المعلومات اللي بتأكد رأينا ونتجاهل غيرها، وده اسمه الانحياز التأكيدي. العلاج مش إنك تبقى محايد، لكن إنك تدور بنشاط على الدليل اللي يهدم رأيك، وإنك تسأل حد مش متوقع إنه يوافقك. لو مش لاقي أي حاجة ممكن تغيّر رأيك، يبقى ده مش رأي، ده موقف.",
+        example: "حد مقتنع إن زميله بيكرهه، فبقى يفسّر كل تصرف محايد كدليل. لو سأله سؤال مباشر، ممكن يكتشف إن السبب ظرف شخصي.",
+        steps: [
+          "اكتب رأيك في سطر واحد.",
+          "اسأل: لو كنت غلط، إيه أول حاجة هتبان؟",
+          "اسأل شخص واحد عنده خلفية مختلفة، واسمع بدون ما تدافع."
+        ],
+        exercise: "خد رأي عندك بقوة، واكتب ٣ أسئلة لو لقيت إجاباتها هتخليك تغيّره.",
+        hint: "السؤال القوي هو اللي إجابته ممكن تكون «مش عارف».",
+        takeaway: "الرأي اللي محدش جرّبه بيفضل رأي، مش معرفة.",
+        credit: "مفهوم الانحياز التأكيدي في علم النفس المعرفي."
+      }
+    ]
+  },
+  {
+    id: "soc",
+    title: "علم الاجتماع",
+    icon: "👥",
+    about: "الجماعة، والأدوار، والشبكة اللي حواليك.",
+    lessons: [
+      {
+        id: "l6",
+        title: "ليه بنوافق الجماعة؟",
+        mins: 5,
+        idea: "تجارب آش الشهيرة وضّحت إن نسبة كبيرة من الناس بتوافق رأي جماعة واضح إنه غلط لما تكون الجماعة موحّدة. الضغط الاجتماعي مش شر بالضرورة، هو نتيجة إننا محتاجين الانتماء. الفايدة العملية: الاتفاق مش دليل على الصحة، والاعتراض محتاج حد يبدأ، وأول واحد بيفك القفل.",
+        example: "اجتماع كله موافق على خطة فيها مشكلة واضحة، ومحدش قال حاجة، والكل خرج شايل شك. لو واحد قال «أنا شايف غير كده» كان الباقي اتكلم.",
+        steps: [
+          "في أي اجتماع، اسأل سؤال واحد قبل الموافقة.",
+          "اطلب رأي الأقل رتبة الأول، عشان ميتأثرش بالكبار.",
+          "افصل بين «أنا مختلف» و«أنا ضدك»."
+        ],
+        exercise: "افتكر موقف وافقت فيه مع الجماعة وانت مش مقتنع. اكتب إيه اللي خلاك تسكت، والجملة اللي كانت هتفتح النقاش.",
+        hint: "جملة زي: «ممكن أفهم اعتراضكم على كذا؟» بتفتح من غير مواجهة.",
+        takeaway: "أول واحد يقول «أنا شايف غير كده» بيريّح الباقيين.",
+        credit: "مستوحى من تجارب آش في المطابقة الاجتماعية (1951)."
+      },
+      {
+        id: "l7",
+        title: "الأدوار والصورة والشبكة",
+        mins: 5,
+        idea: "الناس بتقدّم نفسها في كل موقف بشكل يناسب الدور اللي فيه، وده مش نفاق بالضرورة، ده جزء من الحياة الاجتماعية. كمان الشبكة اللي حواليك (مين يعرف مين) بتحدد فرصك أكتر من مهارتك لوحدها، لأن المعلومة والفرصة بيمرّوا من خلال ناس.",
+        example: "نفس الشخص بيتكلم بشكل مختلف في الشغل والبيت، وكل مجموعة بتعرف جزء منه. ده طبيعي، المهم إن الجزء اللي بتظهره ميبقاش كذب.",
+        steps: [
+          "ارسم ٥ أشخاص مهمين حواليك.",
+          "صنّفهم: مين بيديك معلومة، مين بيديك دعم، مين بيفتح لك أبواب.",
+          "اختار واحد العلاقة بيه ضعيفة، واعمل خطوة صغيرة الأسبوع ده."
+        ],
+        exercise: "اكتب الخمسة وتصنيفهم، والخطوة الصغيرة اللي هتعملها مع واحد منهم.",
+        hint: "الخطوة الصغيرة = سؤال حقيقي عن حاله، مش رسالة عامة.",
+        takeaway: "الفرص بتيجي من ناس، والناس بتحتاج وقت مش رسالة واحدة.",
+        credit: "مستوحى من أعمال جوفمان في تقديم الذات، وأدبيات الشبكات الاجتماعية."
+      }
+    ]
+  }
+];
+
+// بيانات الدروس — الجزء الثاني (الوحدات 4-6) + المصادر.
+const MODULES_B = [
+  {
+    id: "logic",
+    title: "المنطق والتفكير الناقد",
+    icon: "⚖️",
+    about: "مقدمة ونتيجة، ومغالطات بتخرب أي حوار.",
+    lessons: [
+      {
+        id: "l8",
+        title: "مقدمة ونتيجة",
+        mins: 5,
+        idea: "أي حجة بتتكوّن من مقدمات ونتيجة. الحجة قوية لما حاجتين يتحققوا: المقدمات صحيحة، والنتيجة بتتبع منها فعلاً. كتير من الخلافات بتحصل لأن واحد شايف الكلام صح والتاني شايف الربط غلط، وده خلافين مختلفين. فصّلهم الأول.",
+        example: "«كل المهندسين دقيقين، وأنا مهندس، يبقى أنا دقيق». الصيغة سليمة، لكن المقدمة الأولى تعميم مش صحيح، فالنتيجة مش مضمونة.",
+        steps: [
+          "افصل جملة النتيجة واكتبها لوحدها.",
+          "اكتب المقدمات مرقّمة تحتها.",
+          "اسأل سؤالين: هل كل مقدمة صحيحة؟ وهل النتيجة لازم تتبع منها؟"
+        ],
+        exercise: "خد رأي بتقوله كتير، واكتبه في صورة مقدمات مرقّمة + نتيجة. بعد كده حدد أضعف مقدمة فيه.",
+        hint: "لو لقيت نفسك بتضيف مقدمة جديدة عشان تنقذ النتيجة، يبقى الربط كان ضعيف.",
+        takeaway: "لما تتفقوا على المقدمات، الخلاف بيصغر أو يختفي.",
+        credit: "مبادئ منطق عامة (استنتاج، صحة المقدمات)."
+      },
+      {
+        id: "l9",
+        title: "مغالطات تخرب الحوار",
+        mins: 6,
+        idea: "مغالطات بتتكرر في كل مكان: الشخصنة (تهاجم الشخص مش الفكرة)، رجل القش (ترد على نسخة ضعيفة من كلامه)، الاحتكام للسلطة (فلان قال فخلاص)، التعميم السريع من حالة واحدة، والحجة بالجهل (مفيش دليل ضده يبقى صح). تمييزها بيخليك ترد على الفكرة، وتمنعك إنك تستخدمها من غير ما تقصد.",
+        example: "«انت مش متعلم كفاية عشان تتكلم في الموضوع»: دي شخصنة. الرد المحترم: «خلينا نشوف الأرقام نفسها».",
+        steps: [
+          "لما تحس بضيق في نقاش، وقف واسأل: بترد على الفكرة ولا على الشخص؟",
+          "اطلب من اللي قدامك يعيد صياغة رأيك قبل ما يرد عليه.",
+          "لو هو رد على نسخة مش كلامك، قول: «أنا مش قلت كده، أنا قلت…»."
+        ],
+        exercise: "حل الأسئلة اللي تحت، وبعد كده اكتب جملة سمعتها في حياتك وحدد المغالطة اللي فيها.",
+        hint: "مش كل رأي مخالف مغالطة. المغالطة في طريقة الحجة، مش في النتيجة.",
+        takeaway: "اللي بيهاجم شخصك غالباً مش لاقي حجة.",
+        credit: "تصنيفات مغالطات منطقية شائعة.",
+        quiz: [
+          {
+            q: "«إنت أصلاً مش متجوز، يبقى رأيك في التربية ملهوش لازمة». دي إيه؟",
+            opts: ["شخصنة", "تعميم سريع", "احتكام للسلطة"],
+            a: 0,
+            why: "الاعتراض على صفة الشخص مش على فكرته. الخبرة ليها وزن، لكن ده مش رد على الحجة نفسها."
+          },
+          {
+            q: "«كل الناس بتعمل كده، يبقى هو صح». المشكلة الأساسية هنا؟",
+            opts: ["مفيش مشكلة، ده دليل", "الانتشار مش دليل على الصحة", "الحجة ناقصة أرقام"],
+            a: 1,
+            why: "كثرة الفاعلين معلومة اجتماعية، مش دليل أخلاقي أو منطقي."
+          },
+          {
+            q: "«مفيش دليل إنه غش، يبقى أكيد بريء». دي بتعتمد على؟",
+            opts: ["حجة بالجهل", "رجل قش", "قياس سليم"],
+            a: 0,
+            why: "غياب الدليل مش دليل على العكس. الصح إنك تقول: مش عارف، وندوّر أكتر."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "eth",
+    title: "الأخلاق والكلام",
+    icon: "🕊️",
+    about: "الصدق مش إذن بالقسوة، والإقناع مش تلاعب.",
+    lessons: [
+      {
+        id: "l10",
+        title: "قبل ما تتكلم",
+        mins: 4,
+        idea: "أخلاق الكلام بتلتقي على أسئلة بسيطة: الكلام ده صحيح؟ نافع؟ في وقته؟ وبأسلوب يحترم صاحبه؟ الحديث المشهور «من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت» بيحط قاعدة عملية: الصمت خيار محترم، والكلام مسؤولية. وده مش تبرير للسكوت عن ظلم، ده تنظيم للكلام العابر اللي بيجرح من غير فايدة.",
+        example: "رسالة غاضبة مكتوبة على الموبايل. لو قرأتها بعد ساعة، هتلاقي نصها مش لازم، والجزء المهم كان ممكن يتقال في سطرين.",
+        steps: [
+          "صحيح؟ راجع المعلومة قبل ما تنقلها.",
+          "نافع؟ لو مش نافع لحد، مش لازم يتقال.",
+          "إزاي؟ نفس المعنى بأقل ضرر، وفي الوقت المناسب."
+        ],
+        exercise: "اكتب رسالة غاضبة في دماغك زي ما هي بالظبط، وبعد كده اكتب تحتها النسخة اللي هتقولها فعلاً.",
+        hint: "الفرق بين النسختين هو مهارتك، مش ضعفك.",
+        takeaway: "تقدر تكون صادق ومحترم في نفس الوقت، والاتنين مش اختياريين.",
+        credit: "أخلاق الكلام في التراث الإسلامي (حديث متفق عليه) وفي الفلسفة الأخلاقية."
+      },
+      {
+        id: "l11",
+        title: "إقناع بلا تلاعب",
+        mins: 5,
+        idea: "أرسطو قسّم أدوات الإقناع لتلاتة: مصداقيتك (إثوس)، ومشاعر المستمع (باثوس)، ومنطق الحجة (لوجوس). التلاعب بيستخدم المشاعر لوحدها عشان يغطي على ضعف الحجة أو يمنعك من السؤال. الإقناع الشريف بيستخدم التلاتة بصدق، ويسيب للطرف التاني حق الرفض وحق السؤال.",
+        example: "بائع بيقول «آخر قطعة» عشان يستعجلك، ومش بيقول عيوب المنتج. الاستعجال هنا أداة تلاعب، مش معلومة.",
+        steps: [
+          "اكتب حجتك في ٣ جمل: ليه تثق فيّ، إيه مشكلتك، وإيه الحل.",
+          "اسأل نفسك: لو المستمع رفض، ده حقه؟ لو لأ، يبقى فيه ضغط.",
+          "اذكر عيب أو تكلفة في كلامك، ده بيزوّد مصداقيتك مش بيقللها."
+        ],
+        exercise: "اطلب حاجة من حد بثلاث جمل (مصداقية / مشكلة / حل)، واذكر فيها اعتبار أو تكلفة على الطرف التاني.",
+        hint: "لو خدت الاعتبار التاني في الحساب، طلبك بيبان جدّي.",
+        takeaway: "اللي بيخبي العيوب بيكسب مرة، ويخسر الثقة كلها.",
+        credit: "مستوحى من كتاب «الخطابة» لأرسطو (نص قديم متاح للعامة)."
+      }
+    ]
+  },
+  {
+    id: "people",
+    title: "فهم الناس",
+    icon: "💬",
+    about: "مفيش قراءة أفكار، فيه ملاحظة وسؤال محترم.",
+    lessons: [
+      {
+        id: "l12",
+        title: "اللي في الدماغ مش مقروء",
+        mins: 5,
+        idea: "مفيش دليل إن حد بيقرأ أفكار حد. اللي بنعمله إننا بنلاحظ إشارات (وش، صوت، صمت، توقيت) وبنفسّرها، والتفسير ده بيقول عننا أكتر ما بيقول عنهم. بدل «هو زعلان مني»، الأصح: «لاحظت كذا، فهمي ليه كذا، هسأله». ده مش ضعف في الذكاء الاجتماعي، ده أعلى مستوياته.",
+        example: "حد رد عليك بكلمة واحدة. تفسير أول: مش طايقني. تفسير تاني: مرهق. الاتنين واردين، والسؤال المباشر بيحسم في ثانية.",
+        steps: [
+          "اكتب السلوك نفسه بدون تفسير: «رد بكلمة».",
+          "اكتب تفسيرين مختلفين على الأقل.",
+          "اسأل سؤال مفتوح بدل ما تفترض."
+        ],
+        exercise: "موقف فهمت فيه نية حد. اكتب السلوك، وتفسيرين، والسؤال اللي هتسأله.",
+        hint: "لو تفسيرك فيه كلمة «أكيد»، ده مكان السؤال.",
+        takeaway: "أحسن قراءة للناس إنك تسألهم.",
+        credit: "مبادئ التواصل غير العنيف والاستفسار المحترم؛ لا علاقة له بقراءة الأفكار."
+      },
+      {
+        id: "l13",
+        title: "أسئلة تفتح الكلام",
+        mins: 5,
+        idea: "الأسئلة المفتوحة (إزاي، إيه، احكيلي) بتفتح، والمغلقة (أه/لأ) بتقفل. الانعكاس: تعيد اللي فهمته بكلماتك عشان تتأكد، وده بيمنع سوء الفهم قبل ما يكبر. التعاطف مش موافقة، هو إنك تفهم إن الموقف صعب عليه، حتى لو رأيك مختلف.",
+        example: "«إيه أصعب حاجة في الموضوع ده؟» بتفتح كلام كتير، لكن «انت زعلان؟» بتخلي الإجابة أه أو لأ وخلاص.",
+        steps: [
+          "ابدأ بسؤال مفتوح واحد، وبعدها اسكت.",
+          "اسمع بدون مقاطعة وبدون حلول سريعة.",
+          "اعكس اللي فهمته، واسأل: «فهمت صح؟»"
+        ],
+        exercise: "اكتب ٣ أسئلة مفتوحة لشخص حقيقي في حياتك، وجملة انعكاس واحدة تقولها له.",
+        hint: "السؤال المفتوح بادئ بـ«إيه» أو «إزاي» بيشتغل أحسن من «ليه» اللي بيحسس بالتفتيش.",
+        takeaway: "اللي بيحس إنه اتسمع بيفتح أكتر، واللي بيحس إنه اتفتّش بيقفل.",
+        credit: "مبادئ الاستماع الفعّال والانعكاس في أدبيات التواصل."
+      }
+    ]
+  }
+];
+
+const SOURCES_USED = [
+  {
+    title: "ADP 6-22 — Army Leadership and the Profession",
+    by: "وزارة الجيش الأمريكي، منشور متاح للعامة (Approved for public release)",
+    note: "اتاخد منه مفهوم القيادة كتوجيه وتوجّه وتحفيز، وإطار الشخصية والحضور والعقل. المنشور نفسه متاح للعامة، والتطبيق بياخد منه الأفكار بصياغة جديدة ومفيش أي محتوى عملياتي.",
+    url: "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN42975-ADP_6-22-002-WEB-8.pdf",
+    label: "armypubs.army.mil · ملف PDF"
+  },
+  {
+    title: "الخطابة (Rhetoric) — أرسطو",
+    by: "نص قديم، ترجمة إنجليزية متاحة في Internet Classics Archive",
+    note: "أساس فكرة المصداقية والمشاعر والمنطق في درس الإقناع بلا تلاعب.",
+    url: "https://classics.mit.edu/Aristotle/rhetoric.html",
+    label: "classics.mit.edu · النص الإنجليزي"
+  },
+  {
+    title: "أدبيات بحثية في علم النفس وعلم الاجتماع",
+    by: "أبحاث آش في المطابقة الاجتماعية (1951) · تفيرسكي وكانيمان في الحكم واتخاذ القرار (1974) · أعمال جوفمان في تقديم الذات · مبادئ الانحياز التأكيدي والاستماع الفعّال",
+    note: "أفكار عامة ومتكررة في البحث العلمي، اتكتبت بصياغة جديدة. مفيش نصوص منقولة من أي منها.",
+    url: "",
+    label: ""
+  }
+];
+
+const SOURCES_READING = [
+  {
+    title: "المقدمة — ابن خلدون",
+    by: "نص تراثي متاح على ويكي مصدر",
+    note: "مرشح للقراءة بعد التطبيق، ومش مصدر مباشر لأي درس فيه.",
+    url: "https://ar.wikisource.org/wiki/مقدمة_ابن_خلدون",
+    label: "ar.wikisource.org · مقدمة ابن خلدون"
+  },
+  {
+    title: "البيان والتبيين — الجاحظ",
+    by: "نص تراثي متاح على ويكي مصدر",
+    note: "مرشح للقراءة في البلاغة وأخلاق الكلام، ومش مصدر مباشر لدروس التطبيق.",
+    url: "https://ar.wikisource.org/wiki/البيان_والتبيين",
+    label: "ar.wikisource.org · البيان والتبيين"
+  },
+  {
+    title: "كتب أجنبية للاستزادة",
+    by: "Thinking, Fast and Slow — Kahneman · Influence — Cialdini · Nonviolent Communication — Rosenberg · The Presentation of Self in Everyday Life — Goffman",
+    note: "مرشحة للقراءة، ومش منشورة جوه التطبيق، ومش مصدر مباشر لكل درس. اللي استُخدم منها هو أفكار عامة اتكتبت من جديد.",
+    url: "",
+    label: ""
+  }
+];
+
+// تدريب قراءة المواقف — سيناريوهات تفاعلية: ملاحظة ← تفسير ← خطوة.
+const SCENARIOS = [
+  {
+    id: "s1",
+    title: "رد بارد في الورشة",
+    level: 2,
+    situation: "إنت مسؤول عن ورشة. النهاردة الصبح كلّمت زميل عن تأخير قطعة، ورد عليك بكلمة واحدة: «تمام»، وبصّ في الأرض وكمّل شغله. عادةً بيرد بجُمل طويلة.",
+    steps: [
+      {
+        kind: "obs",
+        prompt: "إيه اللي حصل فعلًا (ملاحظة) من غير تفسير؟",
+        opts: [
+          { t: "هو زعلان مني ومش طايقني", ok: false, why: "ده تفسير مش ملاحظة. مفيش دليل مباشر على المشاعر ولا على سببها." },
+          { t: "رد بكلمة واحدة وبصّ في الأرض وكمّل شغله", ok: true, why: "دي ملاحظة: سلوك ممكن يتشاف ويتقال عليه «صح» أو «غلط» من أي حد حاضر." },
+          { t: "هو مش مهتم بالشغل خلاص", ok: false, why: "ده استنتاج عن نيته، ومش مبني على حاجة اتقالت." }
+        ]
+      },
+      {
+        kind: "interp",
+        prompt: "إيه أعدل تفسير للموقف؟",
+        opts: [
+          { t: "أكيد متضايق من كلامي عن التأخير", ok: false, why: "وارد، لكن «أكيد» غلط. مفيش حاجة تحوّل احتمال لحقيقة." },
+          { t: "فيه أكتر من احتمال: متضايق، أو مرهق، أو مشغول في مشكلة، أو مش فاهم اللي قلته", ok: true, why: "دي الصيغة الأمينة: احتمالات متعددة، وكل واحد منها بيفتح سؤال مختلف." },
+          { t: "مفيش أي حاجة، أنا بتخيل", ok: false, why: "ده إنكار في الاتجاه التاني. فيه تغيّر في السلوك، ويستاهل سؤال." }
+        ]
+      },
+      {
+        kind: "act",
+        prompt: "إيه أفضل خطوة جاية؟",
+        opts: [
+          { t: "أواجهه: «إنت زعلان مني ليه؟»", ok: false, why: "بيبدأ من افتراض إنه زعلان، وبيحطّه في موضع دفاع." },
+          { t: "أسأله: «إيه أخبار الشغل النهاردة؟ في حاجة مضايقاك؟» وأسمع", ok: true, why: "سؤال مفتوح، من غير اتهام ولا افتراض، وبيسيب له مساحة يقول الحقيقة." },
+          { t: "أسيبها، لو عايز يتكلم هيتكلم", ok: false, why: "اختيار مشروع أحيانًا، لكن لو الموضوع مهم للشغل، السؤال أرخص من التخمين." }
+        ]
+      }
+    ],
+    debrief: "القاعدة: افصل اللي شفته عن اللي استنتجته، وخلّي التفسير احتمال مش حكم، واسأل سؤال مفتوح قبل ما تعالج."
+  },
+  {
+    id: "s2",
+    title: "الرسالة اللي اتأخرت",
+    level: 2,
+    situation: "بعت رسالة لصاحب شركة عن شغل، عدّى ٣ أيام ومفيش رد. إنت محتاج تعرف موقفك.",
+    steps: [
+      {
+        kind: "obs",
+        prompt: "إيه الملاحظة الدقيقة؟",
+        opts: [
+          { t: "مفيش رد على رسالتي من ٣ أيام", ok: true, why: "ملاحظة واضحة، ومحدش يقدر يختلف عليها." },
+          { t: "هو بيرفضني بأسلوب غير مباشر", ok: false, why: "ده تفسير مبني على الصمت، والصمت له أسباب كتير." },
+          { t: "الشركة مش محترمة", ok: false, why: "حكم عام على جهة كاملة من موقف واحد." }
+        ]
+      },
+      {
+        kind: "interp",
+        prompt: "إيه الاحتمالات المعقولة؟",
+        opts: [
+          { t: "الرسالة راحت للسبام، أو مشغول، أو مش مهتم، أو محتاج وقت", ok: true, why: "أربع احتمالات مختلفة، وكل واحد ليه تصرف مختلف." },
+          { t: "أكيد مش مهتم", ok: false, why: "احتمال واحد بس، ومفيش دليل يرجّحه على الباقي." },
+          { t: "أنا بعت غلط", ok: false, why: "احتمال، لكن مش أكيد، ويمكن التحقق منه في دقيقة." }
+        ]
+      },
+      {
+        kind: "act",
+        prompt: "إيه أنضف خطوة؟",
+        opts: [
+          { t: "أبعت رسالة تانية فيها لوم", ok: false, why: "اللوم بيقلل احتمال الرد، ومش بيجيب معلومة." },
+          { t: "أشوف لو الرسالة اتبعتت فعلًا، وبعدها أبعت متابعة قصيرة بموعد واضح", ok: true, why: "تحقق من الواقع الأول، وبعدها متابعة محترمة بتسهّل الرد." },
+          { t: "أستنى شهر", ok: false, why: "الانتظار الطويل بيضيّع فرصة، ومش بيحل الغموض." }
+        ]
+      }
+    ],
+    debrief: "قبل ما تفسّر الصمت، اتأكد من الوسيلة، وبعدها اسأل سؤال قصير محدد بدل ما تخمّن."
+  },
+  {
+    id: "s3",
+    title: "اجتماع كله موافق",
+    level: 3,
+    situation: "في اجتماع، الخطة اللي قدامكم فيها مشكلة واضحة في الجدول. الكل بيقول «تمام»، ومحدش ذكر المشكلة. إنت شايفها.",
+    steps: [
+      {
+        kind: "obs",
+        prompt: "إيه اللي حصل فعلًا؟",
+        opts: [
+          { t: "الكل موافق ومفيش حد شايف المشكلة غيري", ok: false, why: "«مفيش حد شايف» استنتاج عن دماغهم. يمكن واحد شايف وساكت." },
+          { t: "الخطة اتقدّمت، ومحدش قال حاجة عن الجدول", ok: true, why: "ملاحظة: كلام وقع أو موقعتش، مفيش تفسير للنوايا." },
+          { t: "الناس خايفة تتكلم", ok: false, why: "احتمال وارد، لكن مش ملاحظة." }
+        ]
+      },
+      {
+        kind: "interp",
+        prompt: "إيه التفسير الأنفع؟",
+        opts: [
+          { t: "الجماعة بتوافق عشان الانتماء، وأول واحد يعترض بيفك القفل", ok: true, why: "تفسير مدعوم بأبحاث المطابقة الاجتماعية، وبيقول لك إيه اللي تعمله." },
+          { t: "الناس أغبياء", ok: false, why: "حكم على الأشخاص، ومش بيفتح أي خطوة." },
+          { t: "أنا اللي فاهم غلط", ok: false, why: "احتمال يستاهل فحص، لكن مش افتراض مبدئي." }
+        ]
+      },
+      {
+        kind: "act",
+        prompt: "إيه أفضل تدخّل؟",
+        opts: [
+          { t: "أقول: «الخطة وحشة»", ok: false, why: "حكم عام بيخلي الناس تدافع، مش تفكر." },
+          { t: "أسأل: «لو الجدول اتأخر أسبوع، إيه أول حاجة هتتأثر؟»", ok: true, why: "سؤال بيفتح تحليل من غير اتهام، وبيسمح للناس تعترض بأمان." },
+          { t: "أسكت وأتكلم بعد الاجتماع مع المدير", ok: false, why: "مشروع، لكنه بيسيب القرار يعدّي بغل، والاعتراض في الوقت أنفع." }
+        ]
+      }
+    ],
+    debrief: "في الاجتماعات، السؤال اللي بيفتح تحليل أنفع من الحكم، وأول اعتراض محترم بيريّح الباقيين."
+  },
+  {
+    id: "s4",
+    title: "المدير اللي بيقاطع",
+    level: 3,
+    situation: "في اجتماع أسبوعي، مديرك بيقاطعك كل مرة تبدأ تتكلم، وبيحوّل الموضوع لحاجة تانية. ده حصل تلات مرات النهاردة.",
+    steps: [
+      {
+        kind: "obs",
+        prompt: "إيه الملاحظة؟",
+        opts: [
+          { t: "قاطعني ٣ مرات وغيّر الموضوع", ok: true, why: "قابل للعدّ والتحقق، ومحدش يقدر ينكره." },
+          { t: "بيتجاهلني عمدًا", ok: false, why: "«عمدًا» نية مش ملاحظة." },
+          { t: "أنا مش مهم في الفريق", ok: false, why: "استنتاج عن قيمتك من سلوك موقف واحد." }
+        ]
+      },
+      {
+        kind: "interp",
+        prompt: "إيه الاحتمالات؟",
+        opts: [
+          { t: "مستعجل، أو عنده ضغط وقت، أو عنده مشكلة مع طريقة العرض، أو فعلًا بيقلل من دوري", ok: true, why: "احتمالات متعددة، وكل واحد ليه رد مختلف، والرابع لو صح يستاهل تصعيد." },
+          { t: "أكيد بيكرهني", ok: false, why: "نية مفترضة من غير دليل." },
+          { t: "عادي، كل المديرين كده", ok: false, why: "تعميم بيمنعك من تحسين الموقف." }
+        ]
+      },
+      {
+        kind: "act",
+        prompt: "إيه أفضل خطوة؟",
+        opts: [
+          { t: "أرد عليه بنفس الأسلوب وأقاطعه", ok: false, why: "بيحوّل الموضوع لصراع، ومش بيوصل معلومة." },
+          { t: "أطلب دقيقة بعد الاجتماع وأقول: «لاحظت إن الموضوع بيتغيّر لما أبدأ، عايز أعرف إزاي أعرض بشكل يناسب وقتك»", ok: true, why: "بيوصف السلوك، بيسأل عن السبب، وبيطلب حل من غير اتهام." },
+          { t: "أبعت شكوى فورًا", ok: false, why: "التصعيد بدري بيقفل باب الحل المباشر، وبيخليك محتاج دليل أقوى." }
+        ]
+      }
+    ],
+    debrief: "وصف السلوك + طلب حل أنفع من اتهام النية، والتصعيد بيبقى الخيار الأخير بعد محاولة مباشرة موثقة."
+  },
+  {
+    id: "s5",
+    title: "اللي ساعدك وطلب منك",
+    level: 2,
+    situation: "زميل ساعدك في مهمة ضاغطة الأسبوع اللي فات من غير ما تطلب. النهاردة طلب منك تاخد شغله النهاردة عشان يمشي بدري، وإنت عندك موعد.",
+    steps: [
+      {
+        kind: "obs",
+        prompt: "إيه الملاحظة؟",
+        opts: [
+          { t: "ساعدني الأسبوع اللي فات، والنهاردة طلب إني أخد شغله", ok: true, why: "الوقائع زي ما هي، من غير تفسير للنية." },
+          { t: "بيستغلني", ok: false, why: "نية مفترضة. الطلب نفسه مش استغلال بالضرورة." },
+          { t: "هو صاحب فضل عليّ وخلاص", ok: false, why: "ده تحويل الموقف لعلاقة دين، وده مش ملاحظة ولا تفسير دقيق." }
+        ]
+      },
+      {
+        kind: "interp",
+        prompt: "إيه أنفع تفسير؟",
+        opts: [
+          { t: "الطلب طبيعي في زمالة، وممكن يكون عندي حل جزئي", ok: true, why: "بيفتح مجال للتعاون من غير ما تلغي موعدك." },
+          { t: "لازم أقبل عشان ساعدني", ok: false, why: "الجميل مش عقد دائم، والرفض المحترم مش عقوق." },
+          { t: "هو بيستغلني فعلًا", ok: false, why: "احتمال مش مثبت، ولو بنيت عليه رد، ممكن تظلمه." }
+        ]
+      },
+      {
+        kind: "act",
+        prompt: "إيه أفضل رد؟",
+        opts: [
+          { t: "«معلش عندي موعد، بس أقدر أخلّص الجزء الفلاني قبل ما أمشي، ونكمل بكرة»", ok: true, why: "رفض واضح + بديل محدد. بيحفظ العلاقة من غير ما تلغي التزامك." },
+          { t: "«مشغول» وخلاص", ok: false, why: "مختصر لكن بيقفل الباب، ومش بيوضح إنك مقدّر اللي عمله." },
+          { t: "«ماشي» وألغي موعدي", ok: false, why: "بتكسب رضا لحظي وتخسر التزام وثقة في نفسك." }
+        ]
+      }
+    ],
+    debrief: "الرفض المحترم فيه تلات حاجات: تقدير، ووضوح، وبديل. من غير تلاتتهم بيتحوّل لقطيعة أو استغلال."
+  }
+];
+
+// المستويات + اختبار قصير لكل وحدة.
+const LEVELS = [
+  { id: "lvl1", title: "المستوى الأول", sub: "الأساس", units: ["lead", "logic", "time"], goal: "تحدد المشكلة وتفكّك الحجة قبل ما تقرر." },
+  { id: "lvl2", title: "المستوى الثاني", sub: "فهم المواقف", units: ["psy", "people", "justice"], goal: "تفرّق بين الملاحظة والتفسير، وتسأل قبل ما تحكم." },
+  { id: "lvl3", title: "المستوى الثالث", sub: "التأثير والأخلاق", units: ["soc", "eth", "conf", "crisis"], goal: "تفهم ضغط الجماعة، وتتكلم بعدل وإقناع شريف." }
+];
+
+const UNIT_QUIZ = {
+  lead: [
+    { q: "أقرب تعريف للقيادة؟", opts: ["منصب إداري بصلاحيات", "تأثير في ناس عشان يوصلوا هدف مشترك", "القدرة على إصدار أوامر"], a: 1, why: "المنصب بيدّي صلاحية، لكن القيادة سلوك وتأثير." },
+    { q: "أول خطوة في قرار معلّق؟", opts: ["ابدأ بالحل الأسرع", "عرّف المشكلة بجملة من غير حل جواها", "اسأل حد يقرر بدالك"], a: 1, why: "لو المشكلة مش واضحة، كل الحلول هتكون تخمين." },
+    { q: "مهمة لازم تتأجل، الأنضف؟", opts: ["تسيبها مفتوحة", "تعلن التأجيل وسببه وموعده", "توزّعها على الفريق كله"], a: 1, why: "الإعلان بيحمي الناس من انتظار وهمي." }
+  ],
+  logic: [
+    { q: "الحجة القوية محتاجة إيه؟", opts: ["مقدمات صحيحة ونتيجة بتتبع منها", "نتيجة مقنعة وخلاص", "مصادر كتير"], a: 0, why: "الصحة والربط حاجتين منفصلتين، والاتنين مطلوبين." },
+    { q: "«إنت مش متعلم كفاية عشان تتكلم»: دي؟", opts: ["شخصنة", "تعميم سريع", "قياس سليم"], a: 0, why: "الاعتراض على الشخص مش على الفكرة." },
+    { q: "«مفيش دليل إنه غش، يبقى بريء»: دي؟", opts: ["حجة بالجهل", "رجل قش", "حجة سلطة"], a: 0, why: "غياب الدليل مش دليل. الصح: «مش عارف»." }
+  ],
+  psy: [
+    { q: "الحكم السريع (الحدس)؟", opts: ["دليل كافي", "بداية للتحليل مش نهايته", "غلط على طول"], a: 1, why: "الحدس بيلفت النظر، والتحليل بيحسم." },
+    { q: "علاج الانحياز التأكيدي؟", opts: ["تدور بنشاط على دليل يهدم رأيك", "تبقى محايد تمامًا", "تسأل اللي بيوافقك"], a: 0, why: "المحايدة مش خطة، البحث عن المخالف هو الخطة." },
+    { q: "لما تحس بيقين سريع في موقف مهم؟", opts: ["تتصرف فورًا", "تسأل: إيه الدليل؟", "تتجاهل الإحساس"], a: 1, why: "سؤال الدليل بيحوّل الإحساس لمعلومة." }
+  ],
+  people: [
+    { q: "أحسن طريقة تعرف بيها نية حد؟", opts: ["تسأله سؤال مفتوح", "تقرأ إشاراته", "تسأل عنه الناس"], a: 0, why: "السؤال المباشر المحترم أدق من أي استنتاج." },
+    { q: "التعاطف معناه؟", opts: ["موافقة على رأيه", "إنك تفهم إن الموقف صعب عليه", "تحل مشكلته فورًا"], a: 1, why: "الفهم مش موافقة، والحل بدري بيقفل الكلام." },
+    { q: "«لاحظت إنه رد بكلمة»: دي؟", opts: ["ملاحظة", "تفسير", "حكم"], a: 0, why: "ملاحظة قابلة للتحقق، ولسه من غير تفسير." }
+  ],
+  soc: [
+    { q: "موافقة الجماعة دليل على إيه؟", opts: ["صحة الرأي", "احتمال ضغط اجتماعي", "إن الرأي غلط"], a: 1, why: "الاتفاق معلومة عن الجماعة، مش عن الصحة." },
+    { q: "أول اعتراض محترم في اجتماع؟", opts: ["بيفك القفل للباقيين", "بيخرّب الاجتماع", "ملوش لازمة"], a: 0, why: "تخفيف خطر الاعتراض بيشجّع الباقي يتكلم." },
+    { q: "الشبكة الاجتماعية بتأثر في إيه؟", opts: ["المعلومة والفرص", "المهارة بس", "الحظ بس"], a: 0, why: "المعلومة بتمر من ناس، والفرص كذلك." }
+  ],
+  eth: [
+    { q: "أسئلة درس «قبل ما تتكلم»؟", opts: ["صحيح؟ نافع؟ في وقته؟", "طويل؟ قصير؟ بالفصحى؟", "سر؟ علن؟ مكتوب؟"], a: 0, why: "التلاتة دول بيحموا الطرفين." },
+    { q: "أدوات الإقناع عند أرسطو؟", opts: ["مصداقية، مشاعر، منطق", "صوت، صورة، تكرار", "تهديد، مكافأة، صمت"], a: 0, why: "إثوس وباثوس ولوجوس." },
+    { q: "التلاعب بيفرق عن الإقناع في إيه؟", opts: ["إنه بيخفي العيوب وبيمنع السؤال", "إنه بيستخدم أرقام", "إنه بيستخدم مشاعر"], a: 0, why: "المشاعر مش هي المشكلة، إخفاء المعلومة هو المشكلة." }
+  ]
+};
+
+// وحدة التواصل المحترم مع النساء + حالاتها.
+const WOMEN_UNIT = {
+  id: "women",
+  title: "التواصل مع النساء",
+  icon: "و",
+  about: "كلام مهني، موافقة واضحة، وحدود بتتحترم.",
+  lessons: [
+    {
+      id: "w1",
+      title: "زميلة في الشغل: المهني أولًا",
+      mins: 5,
+      idea: "العلاقة مع زميلة في الشغل بتقوم على المهمة والاحترام، مش على التودد. الكلام بيبدأ من موضوع مشترك أو شغل، وبدون تعليق على الشكل أو الجسم، وبدون أسئلة شخصية في أول التعارف. اختبار سريع قبل ما تتكلم: هل هقول نفس الكلام لو مديري أو أهلها واقفين جنبنا؟ لو الإجابة لأ، يبقى الكلام مش مهني.",
+      example: "بدل «إنت شبه حد أعرفه، إنت منين؟»، تبدأ بـ«إنت في نفس الفريق الجديد؟ إيه أكتر حاجة واقفة معاك في الشغل؟» وده بيفتح كلام بلا افتراضات.",
+      steps: [
+        "ابدأ بموضوع شغل أو موضوع مشترك واضح.",
+        "اسأل سؤال واحد، واقرأ الرد قبل ما تكمل.",
+        "لو الردود قصيرة ومتكررة، قلّل الكلام مش تزيده."
+      ],
+      exercise: "اكتب في سطرين افتتاحية كلام مع زميلة جديدة في فريقك: موضوع مشترك، وبلا أي تعليق على شكلها أو حياتها الشخصية.",
+      hint: "لو افتتاحيتك تنفع مع أي شخص في أي مكان، فهي مهنية.",
+      takeaway: "المهنية مش برودة، هي وضوح في الحدود.",
+      credit: "مبادئ تواصل مهني وسلوكيات عمل شائعة في بيئات العمل المختلطة."
+    },
+    {
+      id: "w2",
+      title: "الموافقة والحدود",
+      mins: 6,
+      idea: "الموافقة لازم تكون واضحة، وكلامية، ومستمرة. مش بتتفهم من لبس، ولا من ضحكة، ولا من أسلوب مؤدب. الصمت والتأدب مش موافقة، والرفض ممكن يكون غير مباشر (تجنّب، ردود قصيرة، اختفاء) وده برضه رفض. والحدود بتتغير: موافقة النهاردة مش موافقة بكرة، ولا في موقف تاني.",
+      example: "لو حسيت إن فيه لبس، اسأل بوضوح: «تحب نكمل كلام هنا ولا نأجله؟» والسؤال الواضح بيحمي الطرفين أكتر من أي تخمين.",
+      steps: [
+        "في أي موقف فيه لبس، اسأل سؤال واضح بدل ما تفترض.",
+        "خد أول «لأ» كإجابة نهائية، بدون مفاوضة أو إلحاح.",
+        "راجع نفسك بسؤال: لو الدور اتعكس، هكون مرتاح؟"
+      ],
+      exercise: "اكتب موقف كنت فيه مش متأكد من حدود حد، واكتب السؤال الواضح اللي كان ينفع تسأله، وإزاي هتتعامل مع الرفض.",
+      hint: "الرفض المؤدب برضه رفض. الأدب مش دعوة.",
+      takeaway: "اللي محتاج إقناع مش موافقة.",
+      credit: "مبادئ الموافقة والحدود في أدبيات العلاقات والتواصل."
+    },
+    {
+      id: "w3",
+      title: "لما الرفض يحصل",
+      mins: 5,
+      idea: "الرفض معلومة عن حدود الطرف التاني، مش حكم على قيمتك. الرد المحترم: تقبل، تشكر على صراحتها، تسحب، ومتكررش. الغضب أو الزعل إحساس مشروع، لكن مش مسؤولية الطرف التاني. الاستمرار بعد رفض واضح بيبقى ضغط، ولو اتكرر ممكن يبقى مضايقة، وساعتها الصح إنك تقف خالص.",
+      example: "«تمام، شكرًا على صراحتك، يومك سعيد» وسطر واحد كفاية. الرد الطويل اللي بيفسّر ويشرح بيبقى ضغط من غير ما تقصد.",
+      steps: [
+        "ردّك في سطر: «تمام، فهمت، شكرًا».",
+        "متبعتش رسالة تانية في نفس الموضوع.",
+        "لو محتاج تفضفض، فضفض مع صاحبك مش معاها."
+      ],
+      exercise: "اكتب موقف رفض استلمته أو ممكن تستلمه، واكتب ردك في سطر واحد.",
+      hint: "لو ردك فيه «بس» أو «ليه»، فهو مفاوضة مش قبول.",
+      takeaway: "احترام الرفض هو أقل تعريف للاحترام.",
+      credit: "مبادئ الحدود الشخصية وقبول الرفض."
+    }
+  ]
+};
+MODULES_B.push(WOMEN_UNIT);
+LEVELS[1].units.push("women");
+LEVELS[1].goal = "تفرّق بين الملاحظة والتفسير، وتتعامل باحترام مع الحدود والرفض.";
+
+UNIT_QUIZ.women = [
+  { q: "الموافقة إيه؟", opts: ["واضحة وكلامية ومستمرة", "بتتفهم من الابتسامة واللبس", "مرة واحدة وخلاص"], a: 0, why: "الموافقة لازم تتقال وتتجدد، مش تتخمّن." },
+  { q: "لو ردودها بقت قصيرة ومتكررة؟", opts: ["أقلّل الكلام", "أزوّد المحاولة", "أسألها إيه المشكلة"], a: 0, why: "الإشارة المتكررة معناها مساحة، والصح تقلّل مش تزوّد." },
+  { q: "أول رفض واضح؟", opts: ["أتقبله وأسحب", "أحاول أفاوض عليه", "أسأل أصحابها عنه"], a: 0, why: "القبول هو الرد المحترم الوحيد." }
+];
+
+SCENARIOS.push(
+  {
+    id: "s6",
+    title: "زميلة جديدة في الفريق",
+    level: 2,
+    situation: "زميلة جديدة انضمت للفريق. سلّمت عليها وردّت السلام، وقالت «أهلاً» ومشيت على مكتبها تكمل شغل. إنت عايز تتعرف عليها.",
+    steps: [
+      {
+        kind: "obs",
+        prompt: "إيه اللي حصل فعلًا؟",
+        opts: [
+          { t: "ردّت السلام وقالت أهلاً ومشيت", ok: true, why: "ملاحظة واضحة، ومحدش يقدر يختلف عليها." },
+          { t: "مش عايزة تتكلم معايا", ok: false, why: "استنتاج عن نيتها من موقف واحد." },
+          { t: "هي متكبرة", ok: false, why: "حكم على شخص من سلوك لحظة." }
+        ]
+      },
+      {
+        kind: "interp",
+        prompt: "إيه الاحتمالات المعقولة؟",
+        opts: [
+          { t: "مشغولة في أول يوم، أو مش منفتحة للكلام دلوقتي، أو بتحب تفصل الشغل عن الكلام", ok: true, why: "تلات احتمالات، كلها عن المساحة مش عن قيمتك." },
+          { t: "أكيد مش حابة حد يكلّمها", ok: false, why: "«أكيد» مش من حقنا من موقف واحد." },
+          { t: "محتاجة حد يساعدها في الشغل", ok: false, why: "احتمال وارد، لكنه مش مبني على حاجة اتقالت." }
+        ]
+      },
+      {
+        kind: "act",
+        prompt: "إيه أنسب خطوة؟",
+        opts: [
+          { t: "أسألها سؤال شغل واضح في وقت مناسب، وأقف عند ردها", ok: true, why: "مهني، محترم، وبيسيب لها تختار مستوى الكلام." },
+          { t: "أمشي وراها وأكمل كلام عشان نتعرف", ok: false, why: "مطاردة بعد إشارة انسحاب = ضغط." },
+          { t: "أسأل زمايل عنها", ok: false, why: "كلام عن شخص من وراه، ومش بيحل حاجة." }
+        ]
+      }
+    ],
+    debrief: "في الشغل، الكلام المهني باب مفتوح، لكن اللي بيفتحه هو الشخص التاني مش إنت لوحدك."
+  },
+  {
+    id: "s7",
+    title: "الرفض بعد أول قعدة",
+    level: 3,
+    situation: "خرجتوا مرة في قعدة جماعية، والكلام كان لطيف. بعتلها تعزمها تاني، فردّت: «مش مرتاحة أخرج تاني، شكرًا».",
+    steps: [
+      {
+        kind: "obs",
+        prompt: "إيه اللي حصل فعلًا؟",
+        opts: [
+          { t: "قالت إنها مش مرتاحة تخرج تاني وشكرت", ok: true, why: "كلام واضح ومباشر، ده أهم من أي تفسير." },
+          { t: "قالت كده مجاملة بس", ok: false, why: "تفسير بيحوّل «لأ» لـ«يمكن»، وده أول خطوة في الضغط." },
+          { t: "هي محتاجة وقت", ok: false, why: "احتمال، لكنه مش اللي قالته." }
+        ]
+      },
+      {
+        kind: "interp",
+        prompt: "إيه التفسير الأنفع؟",
+        opts: [
+          { t: "ده رفض واضح، وأسبابها ملكها ومش لازم تعرفها", ok: true, why: "بيحفظ كرامة الطرفين، ومش بيبني على تخمين." },
+          { t: "لازم أعرف السبب عشان أصلح", ok: false, why: "طلب تفسير بعد رفض = ضغط، ومش حقك." },
+          { t: "هي بتختبرني", ok: false, why: "سيناريو مش مبني على دليل، وبيبرر الإلحاح." }
+        ]
+      },
+      {
+        kind: "act",
+        prompt: "إيه أفضل رد؟",
+        opts: [
+          { t: "«تمام، شكرًا على صراحتك، يومك سعيد» وأسحب", ok: true, why: "قبول في سطر، واحترام كامل لمساحتها." },
+          { t: "أحاول تاني بلطف بعد أسبوع", ok: false, why: "تكرار الطلب بعد رفض واضح = إلحاح." },
+          { t: "أسألها إيه اللي مضايقها فيّ", ok: false, why: "بيحمّلها مسؤولية مشاعر مش مسؤوليتها." }
+        ]
+      }
+    ],
+    debrief: "قبول الرفض في سطر واحد هو أقوى إشارة احترام ممكن تبعتها، وأرخص من أي محاولة تانية."
+  }
+);
+
+// أكاديمية رُشد — منطق التنقّل والحفظ المحلي.
+const MODULES_C = [
+  {
+    id: "time",
+    title: "إدارة الوقت والأولويات",
+    icon: "⏱",
+    about: "الوقت مش ساعات، الوقت قرارات: إيه اللي بياخده وإيه اللي بيستحقه.",
+    lessons: [
+      {
+        id: "l14",
+        title: "مهم وعاجل مش نفس الحاجة",
+        mins: 5,
+        idea: "أغلب الناس بتتعامل مع اللي عاجل، والعاجل مش دايمًا مهم. لو قسمنا الشغل على محورين، مهم/غير مهم وعاجل/غير عاجل، بيطلع أربع خانات: أزمات لازم تتحل دلوقتي، وشغل مهم بيتبني بالوقت (تدريب عامل، مراجعة رسم)، وشغل عاجل بس مش مهم (مقاطعات ومكالمات)، وشغل لا مهم ولا عاجل. الخانة التانية هي اللي بتفرق على المدى الطويل، وهي أول حاجة بتتأجل.",
+        example: "في الورشة: مورد اتأخر النهاردة (عاجل ومهم)، وتدريب حسن على الحزام (مهم مش عاجل). لو فضلت تطفّي العاجل، التدريب مش هيحصل، وبكرة يبقى عندك حادثة عاجلة ومهمة.",
+        steps: [
+          "اكتب مهامك في أربع خانات قبل ما تبدأ اليوم.",
+          "حدد ميعاد ثابت في الأسبوع للخانة المهم مش العاجل.",
+          "أي حاجة عاجلة ومش مهمة، اسأل: مين يقدر يعملها غيري؟"
+        ],
+        exercise: "اكتب 8 مهام من أسبوعك في الأربع خانات، وبعدين حدد ميعاد واحد في الأسبوع للخانة التانية.",
+        hint: "لو الخانة التانية فاضية، إنت مش مشغول، إنت بتطفّي حرايق.",
+        takeaway: "اللي مهم ومش عاجل هو اللي بيمنع الأزمات.",
+        credit: "تقسيم الأولويات بمحوري الأهمية والإلحاح شائع في إدارة الأعمال؛ مش تابع لجهة رسمية."
+      },
+      {
+        id: "l15",
+        title: "التسويف غالبًا غموض مش كسل",
+        mins: 4,
+        idea: "التسويف بيزيد لما المهمة تبقى كبيرة أو مش واضحة، فالدماغ بتختار حاجة أوضح ونتيجتها أسرع. الحل مش إرادة أقوى، لكن تقسيم: أصغر خطوة تقدر تخلصها في 5 دقايق، ووقت محدد في اليوم، وبداية من غير شرط إن كل حاجة تبقى جاهزة.",
+        example: "بدل «أراجع رسومات الدور الرابع»، ابدأ «أفتح الرسم وأعلّم على 3 تفاصيل محتاجة مراجعة».",
+        steps: [
+          "اكتب المهمة بصيغة فعل صغير: أفتح، أكتب أول سطر، أراجع 3 بنود.",
+          "حدد لها 10 دقايق في وقت معروف من يومك.",
+          "ابدأ بالجزء اللي مش محتاج قرار."
+        ],
+        exercise: "خد مهمة مؤجلة عندك، وقسّمها لـ3 خطوات كل واحدة أقل من 10 دقايق، ونفّذ أول واحدة النهاردة.",
+        hint: "لو مش قادر تبدأ، المهمة لسه كبيرة، مش إنت ضعيف.",
+        takeaway: "البداية الصغيرة بتكسر الانتظار، والانتظار هو المشكلة.",
+        credit: "مبدأ البدء بأهم مهمة وتقسيم المهام شائع في أدبيات الإنتاجية."
+      }
+    ]
+  },
+  {
+    id: "justice",
+    title: "مبادئ العدالة",
+    icon: "⚖",
+    about: "الحكم قبل الدليل ظلم، حتى لو النية كانت حسنة.",
+    lessons: [
+      {
+        id: "l16",
+        title: "قرينة البراءة: الشك مش دليل",
+        mins: 5,
+        idea: "قرينة البراءة مبدأ قانوني قديم: المتهم بريء لحد ما يثبت العكس بدليل. في الحياة اليومية المبدأ ده بيحمي من ظلم أرخص وأسرع: إنك تحكم على حد من إحساس، أو من قصة سمعتها من طرف واحد. الشك بداية تحقيق، مش نتيجة.",
+        example: "ناقص شريط حديد من المخزن، وأول رد فعل: «أكيد حسن الجديد». الحقيقة غالبًا أبسط: ترحيل اتسجل بالغلط في الدفتر.",
+        steps: [
+          "اكتب اللي عارفه فعلًا كوقائع، واللي استنتجته كتفسير، في عمودين.",
+          "لو التفسير بيحتاج دليل مش موجود، سمّيه احتمال مش حقيقة.",
+          "اسأل سؤال مفتوح للشخص قبل أي إجراء."
+        ],
+        exercise: "افتكر موقف شكّيت فيه في حد، واكتب الوقائع اللي كانت معاك لوحدها، وبعدين اكتب التفسير اللي بتحكم بيه.",
+        hint: "الوقائع بتتكتب بصيغة «حصل كذا»، والتفسير بصيغة «يعني كذا».",
+        takeaway: "الحكم قبل الدليل بيريّح إحساسك، مش بيحقّق العدل.",
+        credit: "مبدأ قانوني عام في الأنظمة الحديثة؛ ده تدريب تفكير مش رأي قانوني."
+      },
+      {
+        id: "l17",
+        title: "اللي بيحكم لازم يبقى بعيد عن الخصومة",
+        mins: 5,
+        idea: "العدل محتاج مسافة: اللي بيحكم أو بيقيّم ميبقاش طرف في الموضوع. من هنا جت فكرة تضارب المصالح وفصل السلطات عند مونتسكيو، وأدب القاضي عند الماوردي اللي شدد على المحاسبة الذاتية وعدم قبول الهدايا. القاعدة العملية: لو القرار بيخدمك، خلّي حد تاني يراجعه.",
+        example: "إنت اللي اخترت المورد، وإنت اللي بتستلم الشحنة. حتى لو كل حاجة سليمة، لازم حد تاني يوقّع على الاستلام.",
+        steps: [
+          "قبل أي قرار، اسأل: مين المستفيد من القرار ده؟",
+          "لو المستفيد إنت، اطلب مراجعة من حد مش معني.",
+          "اكتب سبب القرار قبل النتيجة، مش بعدها."
+        ],
+        exercise: "اكتب قرار واحد إنت طرف فيه، وحدد مين المفروض يراجعه، وإزاي توثّق سبب القرار.",
+        hint: "التوثيق قبل القرار بيمنع التبرير بعده.",
+        takeaway: "المسافة بينك وبين مصلحتك هي أصل العدل.",
+        credit: "مستوحى من روح القوانين لمونتسكيو وأدب القاضي للماوردي."
+      }
+    ]
+  },
+  {
+    id: "conf",
+    title: "فض النزاع والتفاوض",
+    icon: "🤝",
+    about: "الناس حاجة، والمشكلة حاجة تانية. والحل بيطلع من المصالح مش من الصوت.",
+    lessons: [
+      {
+        id: "l18",
+        title: "افصل الشخص عن المشكلة",
+        mins: 5,
+        idea: "في أي خلاف بنخلط بين اللي عايزينه وبين اللي بنحسه ناحية الشخص. فيشر ويوري في «الوصول إلى نعم» بيفصلوا: الناس مشكلتهم مشكلتك، والمشكلة حاجة تانية. ولما تحس إن حد بيهاجمك، الصيغة اللي بتهدي هي الملاحظة بدون اتهام: «حصل كذا» بدل «إنت دايمًا كذا».",
+        example: "«إنت مش بتسلّم في المواعيد» بتولّد دفاع. «الشحنة وصلت بعد ميعاد الصب تلات مرات الشهر ده» بتفتح نقاش على الوقائع.",
+        steps: [
+          "قول الوقعة زي ما حصلت، من غير صفة على الشخص.",
+          "قول أثرها عليك أو على الشغل.",
+          "اطلب طلب واضح قابل للتنفيذ."
+        ],
+        exercise: "خد خلاف حصل معاك، واكتب الجملة اللي قلتها، وبعدين أعد كتابتها كملاحظة، وأثر، وطلب.",
+        hint: "كلمتين زي «دايمًا» و«أبدًا» بيحوّلوا الجملة لاتهام.",
+        takeaway: "الملاحظة بتفتح الحوار، والاتهام بيقفله قبل ما يبدأ.",
+        credit: "مستوحى من Getting to Yes (فيشر ويوري) ومبادئ التواصل غير العنيف (روزنبرغ)."
+      },
+      {
+        id: "l19",
+        title: "المصالح مش المواقف",
+        mins: 5,
+        idea: "الموقف هو اللي بيطلبه الشخص («عايز يوم زيادة»). المصلحة هي اللي ورا الطلب (بيرعّي والدته، أو مش قادر يخلّص شغله). لو ناقشت الموقف هتكسب أو تخسر؛ لو ناقشت المصلحة ممكن تلاقي حل تالت. وقبل ما تدخل النقاش، لازم تعرف بديلك: هتعمل إيه لو مفيش اتفاق النهاردة؟",
+        example: "عامل عايز يوم زيادة، ومدير عايز الشغل يخلص. المصلحة: العامل محتاج يوصل المستشفى، والمدير محتاج تغطية. الحل: نص يوم وتبديل وردية.",
+        steps: [
+          "اسأل: إيه اللي محتاجه فعلًا من ورا الطلب؟",
+          "افصل الطلب عن المصلحة في ورقة.",
+          "حدد بديلك لو مفيش اتفاق قبل ما تدخل النقاش."
+        ],
+        exercise: "خد خلاف قائم، واكتب موقف كل طرف، وبعدين مصلحة كل طرف، وبعدين بديلك لو مفيش اتفاق.",
+        hint: "لو مش لاقي مصلحة ورا الطلب، إنت لسه بتسمع ردود مش أسئلة.",
+        takeaway: "الحل اللي بيرضي المصلحتين أطول عمرًا من اللي بيرضي الصوت الأعلى.",
+        credit: "مستوحى من Getting to Yes: الفصل بين المواقف والمصالح، والبديل الأفضل للاتفاق."
+      }
+    ]
+  },
+  {
+    id: "crisis",
+    title: "إدارة الأزمات المدنية",
+    icon: "🛟",
+    about: "الأزمة بتتكشف بالعلامات المبكرة، وبتكبر بالسكوت.",
+    lessons: [
+      {
+        id: "l20",
+        title: "الإشارات المبكرة",
+        mins: 5,
+        idea: "الأزمة نادرًا ما تبدأ من غير إشارات: تأخير متكرر، شكاوى صغيرة، إصلاحات مؤقتة بتتكرر. أدبيات إدارة الأزمات قبل وقوعها بتسميها الإشارات الضعيفة، وأخطر حاجة فيها إنها بتبان طبيعية. القاعدة: أي إشارة بتتكرر 3 مرات بتبقى بند في جدول، مش تعليق في الشات.",
+        example: "تلات مرات في شهر الحديد بيوصل متأخر. المرة الرابعة مش مفاجأة، هي نتيجة.",
+        steps: [
+          "اكتب 3 إشارات متكررة في شغلك.",
+          "حدد لكل واحدة عتبة: لو حصلت كام مرة تبقى مشكلة؟",
+          "حدد تصرف مسبق: مين يعمل إيه لو العتبة اتعدّت."
+        ],
+        exercise: "اكتب 3 إشارات متكررة عندك، وعتبة كل واحدة، والتصرف اللي هتعمله لو اتعدّت.",
+        hint: "الإشارة اللي مكتوبة بتبقى قرار، واللي في دماغك بتبقى قلق.",
+        takeaway: "الاستعداد مش توقّع الأسوأ، هو إنك تعرف العلامة قبل ما تحصل.",
+        credit: "مستوحى من أدبيات إدارة الأزمات قبل وقوعها (ميتروف) والتواصل في الأزمات (كومبس)."
+      },
+      {
+        id: "l21",
+        title: "الكلام في الأزمة",
+        mins: 5,
+        idea: "في الأزمة، السكوت بيتفسّر أسوأ من الحقيقة. التواصل الفعّال بيمشي على تلات خانات: اللي نعرفه، واللي مش عارفينه، وامتى التحديث الجاي. وممنوع تحميل المسؤولية لحد قبل ما تعرف الوقائع، لأن ده بيكسر الثقة اللي هتحتاجها بعدين.",
+        example: "انقطاع مياه في الورشة: «عرفنا إن الانقطاع من الخط الرئيسي، مش عارفين مدة الإصلاح، والتحديث الساعة 2». ده أفضل من «قريب جدًا» أو السكوت.",
+        steps: [
+          "اكتب 3 أسطر: نعرف، مش عارفين، والتحديث الجاي امتى.",
+          "حدد مين بيتكلم باسم الورشة، ومحدش تاني يتكلم.",
+          "بلّغ المتضررين الأول قبل ما تبلّغ اللي فوق."
+        ],
+        exercise: "اكتب رسالة أزمة قصيرة لموقف حصل عندك: 3 أسطر بالخانات التلاتة.",
+        hint: "«مش عارفين» جملة كاملة، ومش ضعف.",
+        takeaway: "الثقة في الأزمة بتتبني بالوضوح، مش بالوعود.",
+        credit: "مستوحى من أدبيات التواصل في الأزمات (كومبس)."
+      }
+    ]
+  }
+];
+
+Object.assign(UNIT_QUIZ, {
+  time: [
+    { q: "خانة «مهم ومش عاجل» بيحصل فيها إيه غالبًا؟", opts: ["بتتأجل لأنها مش بتصرخ", "بتتنفّذ الأول لأنها مريحة", "مش موجودة في الشغل الحقيقي"], a: 0, why: "هي أول حاجة تتأجل، وهي اللي بتمنع الأزمات." },
+    { q: "مهمة مؤجلة كبيرة، أحسن بداية؟", opts: ["تستنى مزاج أحسن", "تقسّمها لأصغر خطوة تخلصها في دقايق", "تعملها كلها في آخر اليوم"], a: 1, why: "البداية الصغيرة بتكسر الانتظار." },
+    { q: "حاجة عاجلة ومش مهمة، السؤال الصح؟", opts: ["مين يقدر يعملها غيري؟", "أعملها بنفسي عشان أخلص", "أسيبها تتراكم"], a: 0, why: "العاجل غير المهم بياكل وقت المهم." }
+  ],
+  justice: [
+    { q: "شك في حد من غير دليل، الأنسب؟", opts: ["أتعامل معاه كمتهم لحد ما يثبت العكس", "أفصل الوقائع عن التفسير وأسأل سؤال مفتوح", "أسأل الناس عنه"], a: 1, why: "الشك بداية تحقيق، مش نتيجة." },
+    { q: "إنت طرف في القرار، الأنضف؟", opts: ["أقرر بسرعة عشان مفيش وقت", "أطلب مراجعة من حد مش معني وأوثّق السبب قبل القرار", "أشرح للناس ليه قراري صح"], a: 1, why: "المسافة بينك وبين مصلحتك هي أصل العدل." },
+    { q: "التوثيق المفيد إمتى؟", opts: ["قبل القرار", "بعد النتيجة عشان تبررها", "مش مهم لو القرار واضح"], a: 0, why: "التوثيق قبل القرار بيمنع التبرير بعده." }
+  ],
+  conf: [
+    { q: "جملة بتفتح الحوار؟", opts: ["إنت دايمًا بتتأخر", "الشحنة وصلت بعد الميعاد تلات مرات الشهر ده", "كل الناس بتشتكي منك"], a: 1, why: "الوقائع بدون صفات بتفتح نقاش." },
+    { q: "الفرق بين الموقف والمصلحة؟", opts: ["الموقف هو الطلب، والمصلحة هي اللي وراه", "الموقف أصدق من المصلحة", "مفيش فرق بينهم"], a: 0, why: "الحل بيطلع من المصلحة، مش من الطلب." },
+    { q: "قبل التفاوض لازم تعرف إيه؟", opts: ["بديلك لو مفيش اتفاق", "كل الحجج اللي هتكسّر بيها الطرف التاني", "رأي الناس فيك"], a: 0, why: "البديل بيحدد قوتك وحدود تنازلك." }
+  ],
+  crisis: [
+    { q: "إشارة اتكررت 3 مرات، تعمل إيه؟", opts: ["تعتبرها عادية لحد ما تحصل مصيبة", "تحوّلها لبند بعتبة وتصرف مسبق", "تنقلها كتعليق في الشات"], a: 1, why: "الاستعداد بيبدأ من العتبة المكتوبة." },
+    { q: "في الأزمة، السكوت؟", opts: ["أأمن حل", "بيتفسّر أسوأ من الحقيقة", "مطلوب لحد ما تخلص"], a: 1, why: "الوضوح بيبني الثقة اللي هتحتاجها بعدين." },
+    { q: "رسالة الأزمة فيها إيه؟", opts: ["وعود إن كل حاجة هتتحل بكرة", "اللي نعرفه، واللي مش عارفينه، وميعاد التحديث", "أسباب المشكلة ومين المسؤول"], a: 1, why: "التحديث بميعاد بيقلل القلق أكتر من الوعود." }
+  ]
+});
+
+const ALL = [];
+MODULES_A.concat(MODULES_B, MODULES_C).forEach(m => m.lessons.forEach(l => {
+  l.mod = m.id; l.modTitle = m.title; l.modIcon = m.icon; l.n = ALL.length + 1; ALL.push(l);
+}));
+const MODULES = MODULES_A.concat(MODULES_B, MODULES_C);
+const BY_ID = {};
+MODULES.forEach(m => { m.quiz = UNIT_QUIZ[m.id] || []; BY_ID[m.id] = m; });
+const ICONS = { lead: 'ق', psy: 'ن', soc: 'ج', logic: 'م', eth: 'أ', people: 'ف', women: 'و', time: 'س', justice: 'ع', conf: 'ت', crisis: 'ز' };
+// ---------- الورشة: يوم في الورشة (تمرين سلة مراسلات، أوفلاين) ----------
+const WORKSHOP = {
+  title: 'يوم في الورشة',
+  sub: '8 بنود في يوم واحد، ووقت محدود',
+  intro: 'إنت مسؤول ورشة تشكيل حديد. في يوم واحد بيوصلك 8 بنود: عامل جديد على السقالة، مورد اتأخر، استشاري شايف رقم غير اللي في الجدول، شكوى بين عاملين، طلبات متكدسة على واتساب، عرض مش نظيف، وتعديل جودة قبل الصب. عندك 240 دقيقة انتباه بس. كل اختيار بياكل من وقتك، وكل اختيار ليه نتيجة على السلامة والجودة والناس والوقت. مفيش اختيار مثالي، فيه اختيار أنسب للسياق اللي إنت شايفه. وده تمرين قرار مش تعليمات تنفيذ: أي عمل على ارتفاع أو تعديل في التراكيب بيتعمل حسب إجراءات الموقع وبأشخاص مدرّبين ومصرّح لهم.',
+  budget: 240,
+  dims: { saf: 'السلامة', qua: 'الجودة', ppl: 'الناس والثقة', tim: 'الوقت' },
+  items: [
+    {
+      id: 'w1', time: '07:10', from: 'حسن، عامل جديد',
+      title: 'على السقالة من غير حزام',
+      situation: 'حسن واقف على سقالة الدور التالت بيربط حديد، ومن غير حزام. الناس نادت عليه من تحت وهو مش سامع، والشغل في الدور التالت ماشي.',
+      why: 'قرار السلامة هنا مش تدخّل شخصي على ارتفاع. الصح: وقف الشغل من مكان آمن، وتبليغ مسؤول السلامة، وإبعاد الناس، والتدخل على السقالة يتساب للي مدرّب ومصرّح له وباتباع إجراءات الموقع.',
+      opts: [
+        { t: 'توقف الشغل في المنطقة دي من مكان آمن، وتبلّغ مسؤول السلامة في الموقع، وتخلي الناس بعيدين، والتدخل على السقالة يتساب للمدرّبين المصرّح لهم', min: 20, eff: { saf: 14, ppl: 4, qua: 2, tim: -6 }, best: true,
+          fb: 'الشغل وقف في الوقت الصح، والناس بعدت، والتبليغ راح للمسؤول. القرار هنا مش طلوع على السقالة، القرار هو وقف الخطر من مكان آمن وتسليم التدخل للي متدرّب عليه.' },
+        { t: 'تنادي عليه من تحت ينزل، وتكمّل شغلك', min: 5, eff: { saf: 2, ppl: -4 },
+          fb: 'مش مضمون إنه سمع، والشغل حواليه فضل ماشي. النداء من بعيد مش إجراء سلامة.' },
+        { t: 'تطلعله بنفسك على السقالة وتوقفه', min: 25, eff: { saf: -14, ppl: -2, tim: -10 },
+          fb: 'طلوعك إنت على سقالة من غير إجراءات بيحوّل مشكلة واحدة لمشكلتين، وبيشغل الناس عن اللي المفروض يتصرف. العمل على ارتفاع للي مدرّب ومصرّح له.' },
+        { t: 'تسيبه وتكلّمه آخر اليوم', min: 0, eff: { saf: -16, ppl: -2 },
+          fb: 'قعد على السقالة ساعتين زيادة. محصلش حاجة، بس ده حظ مش إدارة.' }
+      ]
+    },
+    {
+      id: 'w2', time: '07:40', from: 'مورد الحديد',
+      title: 'الشحنة متأخرة ساعتين',
+      situation: 'المورد اتصل: الشحنة هتتأخر ساعتين. الصب متظبط النهاردة 11، وم. طارق لسه مش عارف.',
+      why: 'الأخبار الوحشة بتوصل بدري، ومعاها بديل. اللي بيستنى الشحنة بيدفع تمنها بالعمال.',
+      opts: [
+        { t: 'تكلّم م. طارق بصراحة، وتقترح تأجيل الصب، وتوزّع العمال على التقطيع لحد ما توصل', min: 20, eff: { tim: 10, qua: 6, ppl: 2 }, best: true,
+          fb: 'قرار اتاخد في 20 دقيقة بدل ما يتاخد بعد ساعتين على أرض الواقع. العمال فضلوا شغالين، والصب اتأجل بقرار مش بفشل.' },
+        { t: 'تسيّب العمال يستنّوا الشحنة', min: 5, eff: { tim: -14, ppl: -6 },
+          fb: 'ساعتين توقّف. الناس قعدت مستنية، والمقاول عرف من بره.' },
+        { t: 'تدوّر على مورد تاني بسعر أعلى من غير ما تسأل حد', min: 30, eff: { tim: -4, ppl: -2, qua: -4 },
+          fb: 'السعر مش قرارك لوحدك، والفرق ده هيتسأل عليه بعدين. حل سريع ليه فاتورة مؤجلة.' },
+        { t: 'توزّع العمال على شغل تاني من غير ما تبلّغ', min: 10, eff: { tim: 2, ppl: 2, qua: -6 },
+          fb: 'الشغل مشي، بس خطة الصب بقت ماشية على غير علم حد. لما تتغير الخطة، لازم تعرف اللي معتمد عليها.' }
+      ]
+    },
+    {
+      id: 'w3', time: '09:20', from: 'الاستشاري',
+      title: 'رقم في الرسم غير اللي في الجدول',
+      situation: 'الاستشاري واقف على الرسم وبيقول القطر 16، وإنت شايفه 12 من جدول التسليح. قدامه مهندس التنفيذ وعاملين.',
+      why: 'الاعتراض على الرقم مش على الشخص. سؤال واحد بيرجّع الاتنين لنفس الورقة.',
+      opts: [
+        { t: 'تسأله سؤال واحد: نراجع الجدول مع بعض؟ وتفتحوا الجدول قدامكم', min: 15, eff: { qua: 12, ppl: 8 }, best: true,
+          fb: 'الجدول حسم الموضوع في 15 دقيقة، ومحدش خرج خسران. والقاعدة: مفيش تنفيذ قبل ما الرقم يتأكد من الجدول المعتمد، والسؤال أرخص من الجدال وأدق من السكوت.' },
+        { t: 'توافق وتنفّذ 16 عشان متعملش مشكلة', min: 5, eff: { qua: -14, saf: -4 },
+          fb: 'الغلط دخل التنفيذ، وتصحيحه بعد الصب بيكلّف أكتر من يوم.' },
+        { t: 'تقوله ده غلط قدام الناس', min: 8, eff: { qua: 6, ppl: -10 },
+          fb: 'الرقم اتصلّح، بس العلاقة اتكسرت. المرة الجاية هيتجنبك بدل ما يراجع معاك.' },
+        { t: 'تسكت وتكمّل، وتكلّم م. طارق بعدين', min: 10, eff: { qua: -6, ppl: 2 },
+          fb: 'الموضوع اتحوّل لشكوى إدارية، والوقت اللي كان كفاية لمراجعة بقى وقت مراسلات.' }
+      ]
+    },
+    {
+      id: 'w4', time: '10:30', from: 'حسن، عامل جديد',
+      title: 'شكوى على عامل قديم',
+      situation: 'حسن بيقول إن عم صابر بياخد راحة نص ساعة زيادة وبيحمّله شغله. عم صابر شغال معاك 9 سنين.',
+      why: 'العدالة إنك تسمع الوقائع من الطرفين قبل ما تحكم، مش إنك تصدّق الأقدم ولا الأحدث.',
+      opts: [
+        { t: 'تسمع حسن، وتسأله وقائع محددة (إمتى، إيه الشغل)، وبعدين تسأل عم صابر نفس الأسئلة', min: 55, eff: { ppl: 12, qua: 6 }, best: true,
+          fb: 'طلعت المشكلة في توزيع شغل مش في راحة. الحكم اتأخر نص ساعة، والقرار طلع صح. ده أرخص من حكم سريع يتصلّح بعدين.' },
+        { t: 'تعاتب عم صابر على طول قدام حسن', min: 8, eff: { ppl: -12, qua: -4 },
+          fb: 'عم صابر اتحاكم من غير ما يتكلم، وحسن اتعلم إن الشكوى بتجيب نتيجة من غير دليل.' },
+        { t: 'تقول لحسن: عم صابر كبير في السن، سيبها', min: 5, eff: { ppl: -8 },
+          fb: 'الشكوى اتدفنت، واللي شايف ظلم بيسكت. السكوت ده بيطلع بعدين في شكل شغل ناقص.' },
+        { t: 'تسيّب الموضوع، وتشوف الشغل بيتعمل ولا لأ', min: 0, eff: { ppl: -6, qua: 2 },
+          fb: 'الشغل بيتعمل، بس إنت بقت آخر واحد يعرف حاجة عن ورشتك.' }
+      ]
+    },
+    {
+      id: 'w5', time: '11:40', from: 'م. طارق، مدير المشروع',
+      title: '6 طلبات في رسالة واحدة',
+      situation: 'م. طارق باعت 6 طلبات على واتساب في رسالة واحدة، ومفيش ترتيب. واحد منهم على الأقل لازم يخلص النهاردة.',
+      why: 'الترتيب قرار، مش انطباع. اللي بيحدد الأهم النهاردة هو اللي بيمنع اليوم كله إنه يتأخر.',
+      opts: [
+        { t: 'ترد بترتيب مقترح: أهم اتنين النهاردة، والباقي بمواعيد واضحة، وتطلب تأكيد', min: 12, eff: { tim: 12, ppl: 6 }, best: true,
+          fb: 'رد واحد قصير حوّل 6 طلبات مفتوحة لخطة قابلة للتنفيذ. التأكيد بيرجّع الاختيار لصاحب الطلب، والترتيب بيفضل معاك.' },
+        { t: 'تنفّذ بالترتيب اللي وصل', min: 120, eff: { tim: -10 },
+          fb: 'خلصت آخر طلب في الرسالة، والطلب المهم اتأخر. الترتيب اللي وصل مش بالضرورة هو الترتيب الصح.' },
+        { t: 'تفوّض 4 منهم لعم صابر', min: 8, eff: { tim: 6, ppl: -2, qua: -4 },
+          fb: 'عم صابر شايل أصلاً. التفويض اللي بيوصل لحد مشغول بيتحوّل لتأخير مستخبي.' },
+        { t: 'تسأل سؤال واحد: إيه اللي لازم يخلص النهاردة؟', min: 5, eff: { tim: 10, ppl: 4 },
+          fb: 'سؤال قوي رجّع لك الأهم، بس ساب الباقي من غير خطة ولا مواعيد. ده نصف الحل.' }
+      ]
+    },
+    {
+      id: 'w6', time: '12:20', from: 'عم صابر، حداد قديم',
+      title: 'رأي مختلف قبل الصب',
+      situation: 'عم صابر شايف إن طريقة التقطيع بتاعتك هتطلع هدر كبير. إنت شايف طريقتك أسرع، وفاضل ساعتين قبل الصب.',
+      why: 'الخبرة مش دليل في حد ذاتها، والتجربة على كمية صغيرة بتحوّل الخلاف لرقم.',
+      opts: [
+        { t: 'تجرّب طريقته على كمية صغيرة، وتقارن الهدر بالوقت', min: 20, eff: { qua: 10, ppl: 8, tim: -4 }, best: true,
+          fb: 'التجربة حسمت في نص ساعة، والقرار بقى على أرقام مش على رتب. التجربة نفسها بموافقة المسؤول، وبعد التأكد إن الطريقة مطابقة للمواصفات.' },
+        { t: 'تنفّذ خطتك وتشرحله ليه', min: 6, eff: { qua: -2, ppl: -8 },
+          fb: 'الشرح مش إقناع، والرأي اللي اتلغى من غير تجربة بيرجع بعدين في شكل مشكلة.' },
+        { t: 'تعمل اللي هو قاله عشان خبرته', min: 4, eff: { qua: -4, ppl: 2 },
+          fb: 'الاحترام مطلوب، بس تسليم القرار للخبرة من غير فحص مش قيادة.' },
+        { t: 'تخلط الاتنين وتوفّق بينهم', min: 15, eff: { qua: -8, tim: -6 },
+          fb: 'التوفيق بين طريقتين من غير حساب بيعمل هدر الاتنين مع بعض.' }
+      ]
+    },
+    {
+      id: 'w7', time: '14:00', from: 'صاحب ورشة تانية',
+      title: 'عرض مش نظيف',
+      situation: 'صاحب ورشة تانية عرض عليك تشتغل شغل خاص بمواد المشروع ومعداته، والفلوس كاش، ومحدش هيعرف.',
+      why: 'المواد والمعدات مش ملكك، والسر مش جزء من الاتفاق. الرفض الواضح بيحمي سمعتك قبل شغلك.',
+      opts: [
+        { t: 'ترفض وتوضّح إن المواد والمعدات مش ملكك، وإن الشغل ده مينفعش', min: 5, eff: { ppl: 6, qua: 10 }, best: true,
+          fb: 'رفض واضح من غير محاضرة. الرسالة وصلت، والعلاقة فضلت مفتوحة.' },
+        { t: 'ترفض وتسكت وتكمّل شغلك', min: 2, eff: { qua: 4 },
+          fb: 'الرفض كفاية، بس من غير سبب بيبان إنه خوف من حد، فالعرض هيتكرر على غيرك.' },
+        { t: 'تسأل مديرك عن سياسة الشغل الخارجي من غير ما تذكر العرض', min: 10, eff: { qua: 6, ppl: 2 },
+          fb: 'عرفت السياسة، بس سبت العرض من غير رد. السؤال سليم، والناقص هو الرفض نفسه.' },
+        { t: 'توافق بس مش دلوقتي، وتأجّل الرد', min: 3, eff: { qua: -14 },
+          fb: 'التأجيل رد مقبول في الظاهر، ودخولك في الموضوع أصلاً هو الخطر.' }
+      ]
+    },
+    {
+      id: 'w8', time: '15:20', from: 'م. منى، السلامة والجودة',
+      title: 'تعديل قبل صب بكرة',
+      situation: 'م. منى طلبت تعديل في التراكيب قبل الصب. التعديل عايز ساعة ونص، والصب بكرة 7 الصبح.',
+      why: 'الجودة بتتظبط قبل الصب مش بعده. واللي بيتأجل لازم حد يعرف إنه اتأجل وليه.',
+      opts: [
+        { t: 'تنفّذ التعديل النهاردة، وتبلّغ إن جزء من الصب هيتأخر نص ساعة، وتوثّق السبب', min: 75, eff: { qua: 12, saf: 8, tim: -8, ppl: 4 }, best: true,
+          fb: 'يوم طويل، بس الصب طلع سليم والتأخير كان معروف لكل اللي معني بيه. التعديل بيتنفّذ حسب طلب مسؤولة الجودة وبإشراف، والسبب مكتوب. ده الفرق بين تأخير وتقصير.' },
+        { t: 'تعمل التعديل بعد الصب', min: 5, eff: { saf: -12, qua: -8 },
+          fb: 'التراكيب اتغطّت بالخرسانة. أي تصحيح بعد كده بقى تكسير.' },
+        { t: 'تطلب مهلة وتكتب اعتراضك مكتوب', min: 15, eff: { qua: 2, tim: -4 },
+          fb: 'التوثيق مهم، بس التعديل اتأجل والصب مشي على حاله. الورق مش بديل عن التنفيذ.' },
+        { t: 'تفوّضها لحسن لوحده', min: 5, eff: { qua: -6, saf: -6, ppl: 2 },
+          fb: 'حسن جديد، والتعديل في التراكيب مش شغل يتساب لوحده. التفويض من غير سؤال عن القدرة مخاطرة.' }
+      ]
+    }
+  ]
+};
+
+function wsClamp(n){ return Math.max(0, Math.min(100, n)); }
+function wsBlank(){ return { i: 0, picks: {}, eff: { saf: 50, qua: 50, ppl: 50, tim: 50 }, spent: 0, done: false, late: false }; }
+function wsStore(){
+  if (!S.ws || typeof S.ws !== 'object') S.ws = {};
+  if (!S.ws.run || typeof S.ws.run !== 'object') S.ws.run = wsBlank();
+  if (!S.ws.run.eff) S.ws.run.eff = wsBlank().eff;
+  return S.ws;
+}
+function wsScore(run){ return run.eff.saf + run.eff.qua + run.eff.ppl + run.eff.tim; }
+function wsRead(score){
+  if (score >= 340) return { t: 'يوم متوازن', d: 'قراراتك حمت السلامة والجودة، والناس حسّت بالعدل، والوقت فضل معاك.' };
+  if (score >= 300) return { t: 'يوم قوي وفيه ثغرة', d: 'أغلب القرارات كانت سليمة. راجع البند اللي نزل فيه مؤشر أكتر من غيره، ده اللي بيتكرر.' };
+  if (score >= 240) return { t: 'اليوم مشي، بس دفعت التمن', d: 'الشغل خلص، بس في حاجة دفعت الفاتورة: سلامة أو جودة أو ناس أو وقت. غالباً نفس الحاجة هتتكرر بكرة.' };
+  return { t: 'اليوم ده كان هيبوظ في الحقيقة', d: 'قرارات كتير اتاخدت بالسرعة أو بالسكوت. جرب اليوم تاني واختار بديل واحد مختلف في كل بند، وشوف الفرق.' };
+}
+function wsDeltas(o){
+  const labels = WORKSHOP.dims;
+  return Object.keys(o.eff).filter(k => o.eff[k]).map(k => {
+    const v = o.eff[k];
+    return `<span class="chip ${v < 0 ? 'dn' : ''}">${labels[k]} <span dir="ltr">${v > 0 ? '+' : '-'}${Math.abs(v)}</span></span>`;
+  }).join('');
+}
+function wsMeters(eff){
+  const labels = WORKSHOP.dims;
+  return `<div class="meters">${Object.keys(labels).map(k => `<div class="meter">
+      <b>${labels[k]} · ${eff[k]}</b>
+      <i><s style="width:${eff[k]}%;background:${eff[k] < 35 ? '#b5433a' : eff[k] < 60 ? '#b98a2e' : '#0f5f52'}"></s></i>
+    </div>`).join('')}</div>`;
+}
+
+function screenWorkshop(){
+  const st = wsStore();
+  const run = st.run;
+  const last = st.last;
+  return `<h2 class="sec">الورشة</h2>
+  <div class="card hero">
+    <div class="meta">تمرين عملي · ${WORKSHOP.items.length} بنود · ${WORKSHOP.budget} دقيقة</div>
+    <div class="big">${esc(WORKSHOP.title)}</div>
+    <p>${esc(WORKSHOP.intro)}</p>
+    <button class="btn block" data-act="wsstart">${run.done ? 'شوف آخر يوم' : (run.i ? 'كمّل اليوم' : 'ابدأ اليوم')}</button>
+    ${run.i && !run.done ? '<button class="btn ghost block" data-act="wsnew">ابدأ يوم جديد من الأول</button>' : ''}
+  </div>
+  <div class="note">إزاي بيتقيّم: 4 مؤشرات بتتحرك مع كل اختيار (السلامة، الجودة، الناس والثقة، الوقت). التقييم هنا تدريب شخصي على القرار، مش شهادة ولا اعتماد من أي جهة.</div>
+  <div class="note">التمرين ده قرار مش تعليمات تنفيذ: أي عمل على ارتفاع، أو تعديل في التراكيب، بيتعمل حسب إجراءات الموقع وبأشخاص مدرّبين ومصرّح لهم.</div>
+  ${last ? `<div class="card">
+    <div class="meta">آخر يوم · ${esc(last.ts)}</div>
+    <b style="font-size:15px">${esc(wsRead(last.score).t)} · ${last.score} من 400</b>
+    <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">استهلكت ${last.spent} دقيقة من ${WORKSHOP.budget}${last.late ? ' · اليوم طال وفيه بنود فضلت' : ''}</p>
+  </div>` : ''}
+  <div class="card">
+    <b style="font-size:14.5px">قبل ما تبدأ</b>
+    <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">كل بند بيوصلك في وقته. اختار تصرفك، اقرا النتيجة والتفسير، وبعدها البند اللي بعده. الوقت محدود، فمش كل بند هتلاقي له وقت كامل. في الآخر تقدر تعيد اليوم باختيارات تانية.</p>
+  </div>`;
+}
+
+function screenWorkday(){
+  const st = wsStore();
+  const run = st.run;
+  const items = WORKSHOP.items;
+  if (run.done) return screenWorkdayResult(st);
+  if (run.i >= items.length) return screenWorkdayResult(st);
+  const it = items[run.i];
+  const picked = run.picks[it.id];
+  const remain = Math.max(0, WORKSHOP.budget - run.spent);
+  return `<div class="lesson-body">
+    <div class="clock"><span>البند ${run.i + 1} من ${items.length}</span><span>${esc(it.time)} · فاضل من وقتك ${remain} دقيقة</span></div>
+    <span class="pill">${esc(it.from)}</span>
+    <h1>${esc(it.title)}</h1>
+    <div class="block"><h4>الموقف</h4><div class="quote">${esc(it.situation)}</div></div>
+    ${picked == null ? `<div class="q">
+      <p class="stem">تعمل إيه؟</p>
+      ${it.opts.map((o, j) => `<button class="opt" data-act="wspick" data-id="${it.id}" data-j="${j}">${esc(o.t)}<br><small style="color:var(--muted)">وقت: ${o.min} دقيقة</small></button>`).join('')}
+    </div>
+    <div class="meta">الوقت المتاح للانتباه ${WORKSHOP.budget} دقيقة في اليوم كله.</div>`
+    : `<div class="q">
+      <p class="stem">اختيارك</p>
+      <div class="opt ${it.opts[picked].best ? 'ok' : 'no'}" style="cursor:default">${esc(it.opts[picked].t)}</div>
+      <div class="chips">${wsDeltas(it.opts[picked])}</div>
+      <p class="why show">${esc(it.opts[picked].fb)}</p>
+    </div>
+    <button class="btn block" data-act="wsnext">${run.i + 1 >= items.length || run.spent >= WORKSHOP.budget ? 'شوف آخر اليوم' : 'البند اللي بعده'}</button>`}
+  </div>`;
+}
+
+function screenWorkdayResult(st){
+  const run = st.run;
+  const items = WORKSHOP.items;
+  const score = wsScore(run);
+  const read = wsRead(score);
+  const unhandled = items.filter(it => run.picks[it.id] == null);
+  return `<div class="lesson-body">
+    <span class="pill gold">آخر اليوم</span>
+    <h1>${esc(read.t)}</h1>
+    <div class="meta">${score} من 400 · استهلكت ${run.spent} من ${WORKSHOP.budget} دقيقة${unhandled.length ? ' · ' + unhandled.length + ' بند فات وقته' : ''}</div>
+    <p style="font-size:14.5px">${esc(read.d)}</p>
+    ${wsMeters(run.eff)}
+    ${unhandled.length ? `<div class="card" style="margin-top:12px">
+      <b style="font-size:14px">بنود فات وقتها</b>
+      <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">${unhandled.map(u => esc(u.title)).join(' · ')}. في الواقع البند اللي مبيتلحقش مبيختفيش، بيتحوّل لمشكلة بكرة بوقت أكبر.</p>
+    </div>` : ''}
+    <h2 class="sec">مراجعة بند بند</h2>
+    ${items.map((it, i) => {
+      const p = run.picks[it.id];
+      const best = it.opts.find(o => o.best) || it.opts[0];
+      const yours = p == null ? null : it.opts[p];
+      return `<div class="card">
+        <div class="meta">${i + 1}. ${esc(it.time)} · ${esc(it.from)}</div>
+        <b style="font-size:14.5px">${esc(it.title)}</b>
+        <p style="margin:8px 0 0;font-size:13.5px"><span style="color:var(--muted)">اختيارك:</span> ${yours ? esc(yours.t) : 'فات وقته من غير تصرف'}</p>
+        ${yours && yours.best ? '<p style="margin:4px 0 0;font-size:13.5px;color:#0f5f52">ده أقوى اختيار في البند ده.</p>' : `<p style="margin:4px 0 0;font-size:13.5px"><span style="color:var(--muted)">الأقوى:</span> ${esc(best.t)}</p>`}
+        <p style="margin:4px 0 0;font-size:13px;color:var(--muted)">${esc(it.why)}</p>
+      </div>`;
+    }).join('')}
+    <button class="btn block" data-act="wsrestart">أعد اليوم باختيارات تانية</button>
+    <button class="btn ghost block" data-go="#/training">باقي التدريبات</button>
+    <div class="foot">التقييم ده تدريب شخصي على القرار، مش شهادة ولا اعتماد من أي جهة.</div>
+  </div>`;
+}
+
+// ---------- خريطة التطبيق ----------
+function screenPlan(){
+  const mods = MODULES.map(m => {
+    const doneN = m.lessons.filter(l => S.done[l.id]).length;
+    return `<div class="urow" data-go="#/unit/${m.id}">
+      <i class="mico">${ICONS[m.id] || '•'}</i>
+      <div class="t"><b>${esc(m.title)}</b><small>${m.lessons.length} دروس · ${doneN} مكتمل</small></div>
+      <span class="chev">‹</span>
+    </div>`;
+  }).join('');
+  const ws = wsStore();
+  return `<h2 class="sec">خريطة التطبيق</h2>
+  <div class="note">ده ملف واحد شغال على تليفونك من غير نت. اللي تحت مقسوم بصراحة: موجود دلوقتي، وقادم في نفس الملف، ومحتاج إعداد خارجي، ومستبعد وليه.</div>
+
+  <h2 class="sec">موجود دلوقتي</h2>
+  <div class="card">
+    <div class="meta">${LEVELS.length} مستويات · ${MODULES.length} وحدات · ${ALL.length} درس · ${SCENARIOS.length} مواقف تفاعلية</div>
+    ${mods}
+    <div class="urow" data-go="#/workshop">
+      <i class="mico">و</i>
+      <div class="t"><b>يوم في الورشة</b><small>${WORKSHOP.items.length} بنود · ${ws.last ? 'آخر نتيجة ' + ws.last.score + ' من 400' : 'لسه ما اتلعبتش'}</small></div>
+      <span class="chev">‹</span>
+    </div>
+    <div class="urow" data-go="#/journal">
+      <i class="mico">ق</i>
+      <div class="t"><b>سجل القرارات</b><small>${jrEntries().length} قرار · ${jrDue().length} مستني مراجعة</small></div>
+      <span class="chev">‹</span>
+    </div>
+    <div class="urow" data-go="#/review">
+      <i class="mico">ر</i>
+      <div class="t"><b>المراجعة الأسبوعية</b><small>أرقام من نشاطك من ${fmtD(weekStartStr())}</small></div>
+      <span class="chev">‹</span>
+    </div>
+  </div>
+  <div class="card">
+    <b style="font-size:14.5px">أدوات بتشتغل أوفلاين</b>
+    <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">اختبار بعد كل وحدة بتفسير لكل إجابة، تمرين كتابي محفوظ، تقدّم وسلسلة أيام، مراجعة إجاباتك، بحث في المنهج، شاشة مصادر مفصولة، سجل قرارات بتاريخ مراجعة، مراجعة أسبوعية بأرقام من نشاطك، ونسخة احتياطية واستيراد.</p>
+  </div>
+
+  <h2 class="sec">قادم في نفس الملف، من غير نت</h2>
+  <div class="card">
+    <p style="margin:0;font-size:13.5px;color:var(--muted)">توسيع مكتبة الحالات، وملاحظات شخصية على الدروس، ووضع قراءة ليلي، وتقرير شهري. كل ده جوه نفس الملف من غير إنترنت.</p>
+  </div>
+
+  <h2 class="sec">محتاج إعداد خارجي أو موافقة</h2>
+  <div class="card">
+    <p style="margin:0;font-size:13.5px;color:var(--muted)">التثبيت على الشاشة الرئيسية وإشعارات وهو مقفول: محتاج رابط مستضاف للتطبيق. المستشار الذكي: محتاج إنترنت ومزوّد خدمة وتكلفة، وأي سؤال هيطلع من جهازك لمزوّد خارجي. المزامنة بين الأجهزة: محتاج حساب. النشر في متجر تطبيقات: محتاج حساب مطوّر ورسوم تسجيل ومراجعة من المتجر، وبيبقى التطبيق متاح لناس تانية، وإنت طلبت إنه يفضل خاص. مفيش حاجة من دي بتشتغل من غير موافقتك وإعداد منفصل.</p>
+  </div>
+
+  <h2 class="sec">مستبعد، وليه</h2>
+  <div class="card">
+    <p style="margin:0;font-size:13.5px;color:var(--muted)">تكتيكات الضغط والنفوذ: بتعلّم التلاعب بالناس. الاستجواب القسري ومدرسة ريد: بتعلّم إجبار حد على كلام. كشف الكذب من لغة الجسد: الإشارات ملتبسة ومفيش دليل إنها بتكشف الكذب. علم الجريمة كدليل عمل: مش تدريب قيادة. محاكاة الحرب العسكرية: بره نطاق تطبيق شخصي مدني. البرمجة اللغوية العصبية كعلم: مش مثبت. البديل الموجود في التطبيق: أسئلة مفتوحة، تثبيت الروايات، مقارنة مصادر مستقلة، وتوثيق.</p>
+  </div>
+
+  <div class="card">
+    <b style="font-size:14px">قرار مطلوب منك</b>
+    <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">المستشار الذكي: عايزه فعلًا؟ لو أيوه، التطبيق هيحتاج إنترنت واستضافة وتكلفة، وأسئلتك هتطلع لمزوّد خارجي. لو لأ، التطبيق يفضل أوفلاين بالكامل وأنا أكمّل فيه الدروس والتمارين.</p>
+  </div>
+  <div class="foot">التقييمات هنا تدريب شخصي، مش شهادة ولا اعتماد من أي جهة.</div>`;
+}
+
+// مصادر الوحدات الجديدة (اتستخدمت فعلًا) + كتب وبرامج للاستزادة.
+SOURCES_USED.push(
+  {
+    title: "الوصول إلى نعم (Getting to Yes) — روجر فيشر وويليام يوري",
+    by: "منهج التفاوض القائم على المصالح",
+    note: "أساس دروس فض النزاع: الفصل بين الشخص والمشكلة، والمصالح بدل المواقف، والبديل الأفضل للاتفاق. الصياغة جديدة بالكامل، ومفيش نص منقول.",
+    url: "",
+    label: ""
+  },
+  {
+    title: "التواصل غير العنيف — مارشال روزنبرغ",
+    by: "منهج الكلام القائم على الملاحظة والشعور والحاجة والطلب",
+    note: "أساس صيغة الكلام بلا اتهام في درس فصل الشخص عن المشكلة.",
+    url: "",
+    label: ""
+  },
+  {
+    title: "إدارة الأزمات المدنية — ميتروف وكومبس",
+    by: "إيان ميتروف (إدارة الأزمات قبل وقوعها) وتيموثي كومبس (التواصل في الأزمات)",
+    note: "أساس دروس الإشارات المبكرة وخانات التواصل في الأزمة. أفكار عامة بصياغة جديدة، ومفيش أي محتوى عملياتي أو عسكري.",
+    url: "",
+    label: ""
+  },
+  {
+    title: "روح القوانين — مونتسكيو · أدب القاضي — الماوردي",
+    by: "نصوص فكرية وتراثية متاحة للعامة",
+    note: "أساس دروس العدالة: تضارب المصالح، والمسافة بين من يحكم ومصلحته، والمحاسبة الذاتية.",
+    url: "",
+    label: ""
+  }
+);
+
+SOURCES_READING.push(
+  {
+    title: "كتب إدارة الوقت والأولويات",
+    by: "العادات السبع — ستيفن كوفي · Getting Things Done — ديفيد ألن · Eat That Frog — برايان تريسي",
+    note: "مرشحة للقراءة. دروس الوقت بتستخدم مبادئ شائعة في الأدبيات دي بصياغة جديدة، ومفيش نصوص منقولة منها.",
+    url: "",
+    label: ""
+  },
+  {
+    title: "محادثات حاسمة (Crucial Conversations)",
+    by: "كيري باترسون وآخرين",
+    note: "مرشحة للقراءة في الكلام وقت ارتفاع المخاطر، ومش مصدر مباشر لدروس النسخة دي.",
+    url: "",
+    label: ""
+  }
+);
+
+// برامج تدريب معروفة: للاستزادة، مش شراكة ولا اعتماد ولا شهادة من أي جهة.
+const PROGRAMS = [
+  { title: "برنامج التفاوض — كلية الحقوق بجامعة هارفارد (PON)", note: "مرجع للاستزادة في التفاوض وفض النزاع.", url: "https://www.pon.harvard.edu/", label: "pon.harvard.edu" },
+  { title: "FranklinCovey", note: "برامج قيادة وإدارة وقت.", url: "https://www.franklincovey.com/", label: "franklincovey.com" },
+  { title: "Dale Carnegie Training", note: "مهارات تواصل وقيادة.", url: "https://www.dalecarnegie.com/", label: "dalecarnegie.com" },
+  { title: "Project Management Institute (PMI)", note: "إدارة مشروعات ووقت.", url: "https://www.pmi.org/", label: "pmi.org" }
+];
+
+// ---------- نقل التقدّم بين نسخ الملف (نسخة احتياطية / استيراد) ----------
+let bkp = null;
+let bkpMsg = '';
+function bkpCard(){
+  if (bkp === 'export'){
+    return `<div style="margin-top:10px">
+      <div class="meta">انسخ النص ده كله واحفظه، أو نزّل الملف. بعدها الصقه في النسخة التانية من التطبيق من زرار «استيراد نسخة».</div>
+      <textarea id="bkp" readonly rows="6" style="width:100%;margin-top:8px;font-size:11.5px;direction:ltr;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fcfbf7">${esc(JSON.stringify(S))}</textarea>
+      <a id="bkpdl" class="btn ghost small" style="margin-top:8px;display:inline-block" href="#">نزّل ملف النسخة</a>
+    </div>`;
+  }
+  if (bkp === 'import'){
+    return `<div style="margin-top:10px">
+      ${bkpMsg ? '<div class="note" style="margin-bottom:8px">' + esc(bkpMsg) + '</div>' : ''}
+      <div class="meta">الصق نسخة احتياطية من نسخة تانية من رُشد، أو اختار الملف. النسخة الحالية هتتستبدل.</div>
+      <textarea id="bkp" rows="6" placeholder='{"v":2,...}' style="width:100%;margin-top:8px;font-size:11.5px;direction:ltr;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fcfbf7"></textarea>
+      <input id="bkpfile" type="file" accept="application/json,.json" style="margin-top:8px;font-size:12px">
+      <button class="btn block" style="margin-top:10px" data-act="bkpdo">استورد النسخة</button>
+    </div>`;
+  }
+  return bkpMsg ? `<div class="note" style="margin-top:10px">${esc(bkpMsg)}</div>` : '';
+}
+function bkpWire(){
+  const dl = document.getElementById('bkpdl');
+  if (dl){
+    try {
+      const blob = new Blob([JSON.stringify(S)], { type: 'application/json' });
+      dl.href = URL.createObjectURL(blob);
+      dl.download = 'rushd-backup.json';
+    } catch(e){}
+  }
+  const fi = document.getElementById('bkpfile');
+  if (fi){
+    fi.addEventListener('change', () => {
+      const f = fi.files && fi.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { const ta = document.getElementById('bkp'); if (ta) ta.value = String(r.result || ''); };
+      r.readAsText(f);
+    });
+  }
+}
+
+const UNIT_SHORT = { lead: 'القيادة', psy: 'علم النفس', soc: 'علم الاجتماع', logic: 'المنطق', eth: 'الأخلاق', people: 'فهم الناس', women: 'التواصل', time: 'الوقت', justice: 'العدالة', conf: 'النزاع', crisis: 'الأزمات' };
+
+// ---------- سجل القرارات + المراجعة الأسبوعية ----------
+function dstr(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function todayStr(){ return dstr(new Date()); }
+function addDaysStr(n){ const d = new Date(); d.setDate(d.getDate() + n); return dstr(d); }
+function fmtD(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : (iso || 'من غير تاريخ'); }
+function logAdd(type, id){
+  S.log = S.log || [];
+  S.log.push({ t: type, id: id || '', at: new Date().toISOString() });
+  if (S.log.length > 600) S.log = S.log.slice(-600);
+}
+function jrEntries(){ S.jr = S.jr || { entries: [] }; if (!Array.isArray(S.jr.entries)) S.jr.entries = []; return S.jr.entries; }
+function jrDue(){ const t = todayStr(); return jrEntries().filter(e => !e.reviewed && e.reviewOn && e.reviewOn <= t); }
+function weekStartStr(){
+  const d = new Date();
+  const wd = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - wd);
+  return dstr(d);
+}
+function weekLogs(){
+  const ws = weekStartStr();
+  return (S.log || []).filter(x => (x.at || '').slice(0, 10) >= ws);
+}
+function weekCounts(){
+  const l = weekLogs();
+  const c = { lesson: 0, unit: 0, scenario: 0, workshop: 0, jr: 0, jreview: 0 };
+  l.forEach(x => { if (c[x.t] != null) c[x.t]++; });
+  const ws = weekStartStr();
+  c.days = Object.keys(S.days || {}).filter(k => k >= ws).length;
+  c.due = jrDue().length;
+  c.jrTotal = jrEntries().length;
+  c.done = doneCount();
+  c.total = ALL.length;
+  return c;
+}
+function jrStatus(e){
+  if (e.reviewed) return { t: 'اتراجع', cls: '' };
+  const t = todayStr();
+  if (e.reviewOn && e.reviewOn <= t) return { t: 'مستني مراجعة', cls: 'gold' };
+  return { t: 'مراجعة ' + fmtD(e.reviewOn), cls: 'gold' };
+}
+
+function screenJournal(arg){
+  if (arg === 'new') return screenJournalForm();
+  if (arg) return screenJournalEntry(arg);
+  const list = jrEntries().slice().sort((a, b) => (b.ts > a.ts ? 1 : -1));
+  const due = jrDue().length;
+  return `<h2 class="sec">سجل القرارات</h2>
+  <div class="note">القرار اللي بتكتبه قبل ما تنفّذه بيتشاف تاني بعدين. اللي بيفرّق مش الورقة، هو تاريخ المراجعة: يوم ترجع وتسأل «إيه اللي حصل فعلًا؟».</div>
+  <div class="stat">
+    <div><b>${jrEntries().length}</b><span>قرار مسجّل</span></div>
+    <div><b>${due}</b><span>مستني مراجعة</span></div>
+    <div><b>${jrEntries().filter(e => e.reviewed).length}</b><span>اتراجع</span></div>
+  </div>
+  <button class="btn block" style="margin-top:14px" data-go="#/journal/new">قرار جديد</button>
+  ${list.length ? list.map(e => {
+    const st = jrStatus(e);
+    return `<div class="card">
+      <div class="rowline">
+        <div><b style="font-size:15px">${esc(e.title)}</b>
+        <div class="meta">${esc(e.ts)} · مراجعة ${esc(fmtD(e.reviewOn))}</div></div>
+        <span class="pill ${st.cls}">${esc(st.t)}</span>
+      </div>
+      <p style="margin:8px 0 0;font-size:13.5px;color:var(--muted)">${esc((e.problem || '').slice(0, 120))}</p>
+      <button class="btn ghost small" style="margin-top:10px" data-go="#/journal/${esc(e.id)}">${e.reviewed ? 'شوف القرار' : 'راجع القرار'}</button>
+    </div>`;
+  }).join('') : '<div class="empty">لسه مفيش قرارات مسجّلة. ابدأ بقرار معلّق عندك الأسبوع ده.</div>'}
+  <div class="foot">كل القرارات محفوظة على جهازك بس.</div>`;
+}
+
+function screenJournalForm(){
+  const err = S._jrErr ? `<div class="note" style="border-color:#e6a9a3;background:#fdeceb">${esc(S._jrErr)}</div>` : '';
+  return `<div class="lesson-body">
+    <span class="pill">قرار جديد</span>
+    <h1>اكتب القرار قبل ما تنفّذه</h1>
+    ${err}
+    <div class="q">
+      <p class="stem">1. القرار في جملة</p>
+      <input id="jtitle" type="text" placeholder="مثال: أوافق على وردية إضافية الأسبوع الجاي" style="width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf7">
+    </div>
+    <div class="q">
+      <p class="stem">2. المشكلة بجملة من غير حل جواها</p>
+      <textarea id="jproblem" rows="3" style="width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf7"></textarea>
+    </div>
+    <div class="q">
+      <p class="stem">3. 3 بدائل على الأقل، منهم واحد مش عاجبك</p>
+      <textarea id="jalts" rows="3" style="width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf7"></textarea>
+    </div>
+    <div class="q">
+      <p class="stem">4. الدليل اللي معاك لكل بديل</p>
+      <textarea id="jevidence" rows="3" style="width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf7"></textarea>
+    </div>
+    <div class="q">
+      <p class="stem">5. تكلفة الغلط لو القرار طلع غلط</p>
+      <textarea id="jcost" rows="2" style="width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf7"></textarea>
+    </div>
+    <div class="q">
+      <p class="stem">6. تاريخ المراجعة</p>
+      <input id="jreview" type="date" value="${addDaysStr(14)}" style="width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf7">
+      <p class="why show">القرار من غير تاريخ مراجعة بيتحول لرأي.</p>
+    </div>
+    <button class="btn block" data-act="jrsave">احفظ القرار</button>
+    <button class="btn ghost block" data-go="#/journal">رجوع</button>
+  </div>`;
+}
+
+function screenJournalEntry(id){
+  const e = jrEntries().find(x => x.id === id);
+  if (!e) return '<div class="empty">القرار مش موجود</div>';
+  const st = jrStatus(e);
+  return `<div class="lesson-body">
+    <span class="pill ${st.cls}">${esc(st.t)}</span>
+    <h1>${esc(e.title)}</h1>
+    <div class="meta">اتكتب ${esc(e.ts)} · المراجعة ${esc(fmtD(e.reviewOn))}</div>
+    <div class="block"><h4>المشكلة</h4><div class="quote">${esc(e.problem || '—')}</div></div>
+    <div class="block"><h4>البدائل</h4><div class="quote">${esc(e.alts || '—')}</div></div>
+    <div class="block"><h4>الدليل</h4><div class="quote">${esc(e.evidence || '—')}</div></div>
+    <div class="block"><h4>تكلفة الغلط</h4><div class="quote">${esc(e.cost || '—')}</div></div>
+    ${e.reviewed ? `<div class="card">
+        <div class="meta">اتراجع ${esc(e.reviewed.on)}</div>
+        <b style="font-size:14.5px">إيه اللي حصل</b>
+        <div class="ans">${esc(e.reviewed.outcome || '—')}</div>
+        <div class="meta" style="margin-top:8px">هتاخد نفس القرار تاني؟ ${esc(e.reviewed.again || '—')}</div>
+      </div>
+      <button class="btn ghost block" data-go="#/journal">رجوع للسجل</button>`
+    : `<div class="card">
+        <b style="font-size:14.5px">المراجعة</b>
+        <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">اكتب اللي حصل فعلًا، مش اللي كنت متوقعه.</p>
+        <textarea id="joutcome" rows="3" placeholder="إيه اللي حصل فعلًا؟" style="width:100%;margin-top:8px;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf7"></textarea>
+        <select id="jagain" style="width:100%;margin-top:8px;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf7">
+          <option value="أيوه">هاخد نفس القرار تاني</option>
+          <option value="لأ">مش هاخده تاني</option>
+          <option value="مش متأكد">مش متأكد</option>
+        </select>
+        <button class="btn block" style="margin-top:10px" data-act="jrreviewdo" data-id="${esc(e.id)}">سجّل المراجعة</button>
+      </div>
+      <button class="btn ghost block" data-act="jrdel" data-id="${esc(e.id)}">امسح القرار</button>`}
+  </div>`;
+}
+
+function screenReview(){
+  const c = weekCounts();
+  const key = weekStartStr();
+  S.wk = S.wk || {};
+  const saved = S.wk[key] || { a: ['', '', '', ''], ts: '' };
+  const qs = [
+    'إيه اللي اشتغل الأسبوع ده؟',
+    'إيه اللي وقف، وإيه السبب الحقيقي؟',
+    'قرار محتاج تفكير أكتر قبل ما تنفّذه؟',
+    'حاجة واحدة هتعملها الأسبوع الجاي؟'
+  ];
+  const due = jrDue();
+  return `<h2 class="sec">المراجعة الأسبوعية</h2>
+  <div class="note">الأرقام دي محسوبة من اللي إنت عملته فعلًا في التطبيق من ${esc(fmtD(key))} لحد النهاردة. مفيش تقديرات.</div>
+  <div class="stat">
+    <div><b>${c.lesson}</b><span>درس</span></div>
+    <div><b>${c.scenario + c.unit}</b><span>حالة واختبار</span></div>
+    <div><b>${c.days}</b><span>يوم نشاط</span></div>
+  </div>
+  <div class="stat" style="margin-top:10px">
+    <div><b>${c.workshop}</b><span>يوم ورشة</span></div>
+    <div><b>${c.jr}</b><span>قرار جديد</span></div>
+    <div><b>${c.due}</b><span>قرار مستني مراجعة</span></div>
+  </div>
+  ${due.length ? `<div class="card" style="margin-top:14px">
+      <b style="font-size:14.5px">قرارات مستنية مراجعتك</b>
+      ${due.map(e => `<div class="urow" data-go="#/journal/${esc(e.id)}">
+        <i class="mico">ق</i>
+        <div class="t"><b>${esc(e.title)}</b><small>مراجعة ${esc(fmtD(e.reviewOn))}</small></div>
+        <span class="chev">‹</span>
+      </div>`).join('')}
+    </div>` : ''}
+  <h2 class="sec">4 أسئلة</h2>
+  ${qs.map((q, i) => `<div class="q">
+      <p class="stem">${i + 1}. ${esc(q)}</p>
+      <textarea class="wr" data-i="${i}" rows="3" style="width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfbf7">${esc(saved.a[i] || '')}</textarea>
+    </div>`).join('')}
+  <button class="btn block" data-act="wrsave">احفظ المراجعة</button>
+  ${S._wrMsg ? `<div class="note" style="margin-top:10px">${esc(S._wrMsg)}</div>` : ''}
+  ${saved.ts ? `<div class="foot">آخر حفظ للأسبوع ده: ${esc(saved.ts)}</div>` : ''}
+  <div class="foot">المراجعة محفوظة على جهازك، وكل أسبوع ليه مساحته لوحده.</div>`;
+}
+
+// حالات إضافية لمكتبة التدريب.
+SCENARIOS.push(
+  {
+    id: "s8",
+    title: "مشرف بيطلب منك تسكت عن غلطة",
+    level: 3,
+    situation: "لقيت تراكيب في دور اتغطّت قبل ما تتأكد من المسافات. المشرف قالك: «بلاش نفتح الموضوع دلوقتي، هنظبطها بعدين».",
+    steps: [
+      { kind: "obs", prompt: "إيه اللي حصل فعلًا؟",
+        opts: [
+          { t: "لقيت مسافات مش مطابقة، والتراكيب اتغطّت، والمشرف طلب تأجيل الكلام", ok: true, why: "وقائع قابلة للتحقق، من غير تفسير للنوايا." },
+          { t: "المشرف عايز يداريني", ok: false, why: "نية مفترضة، ومش محتاجها عشان تتصرف." },
+          { t: "الموضوع مش مهم", ok: false, why: "ده تقييم، ومش مبني على حاجة." }
+        ]},
+      { kind: "interp", prompt: "إيه أنفع تفسير؟",
+        opts: [
+          { t: "التأجيل بيحمي حد من الإحراج لحظيًا، وبيحوّل المشكلة لمشكلة أكبر بعد الصب", ok: true, why: "بيربط بين نية ممكن تكون طيبة، وبين تكلفة التأجيل." },
+          { t: "هو بيكرهني", ok: false, why: "احتمال مالوش دليل، ومش هيساعدك تتصرف." },
+          { t: "مفيش مشكلة أصلًا", ok: false, why: "ده إنكار لوقائع شفتها." }
+        ]},
+      { kind: "act", prompt: "إيه أفضل خطوة؟",
+        opts: [
+          { t: "تكتب ملاحظة بالوقائع وتبعت صورة للمسؤول المختص، وتقول للمشرف إنك عملت كده", ok: true, why: "توثيق وشفافية، من غير مواجهة سرية ولا سكوت." },
+          { t: "توافق وتسكت", ok: false, why: "السكوت بيحوّل الغلط لمشكلة أكبر، وبيسجّل سكوتك انت كمان." },
+          { t: "تفتح الموضوع في اجتماع قدام الكل", ok: false, why: "المكسب ممكن يبقى خسارة: العلاقة بتتكسر قبل ما المشكلة تتصلح." }
+        ]}
+    ],
+    debrief: "التوثيق والشفافية مش تصعيد: بتعمل حاجة في حدود دورك، وبتبلّغ اللي مسؤول، وبتقول للمشرف إنك عملتها."
+  },
+  {
+    id: "s9",
+    title: "جيران وضوضاء",
+    level: 2,
+    situation: "جارك بيعمل صيانة في بيته بعد 11 بالليل، تلات أيام ورا بعض. إنت بتصحى 5 الفجر.",
+    steps: [
+      { kind: "obs", prompt: "إيه الملاحظة؟",
+        opts: [
+          { t: "الصوت مستمر بعد 11 تلات ليالي متتابعة", ok: true, why: "وقائع بعدد ووقت، ومحدش يختلف عليها." },
+          { t: "هو مش محترم", ok: false, why: "حكم على الشخص مش وصف للسلوك." },
+          { t: "هو بيعمل ده عمدًا", ok: false, why: "نية مفترضة، ومش محتاجها للتفاوض." }
+        ]},
+      { kind: "interp", prompt: "إيه الاحتمالات؟",
+        opts: [
+          { t: "مش واخد باله، أو مضغوط عشان يخلّص، أو مش عارف إن الصوت بيوصلك", ok: true, why: "احتمالات بتفتح حلول، مش حكم على شخص." },
+          { t: "بيستفزني", ok: false, why: "احتمال بيقفل الحوار قبل ما يبدأ." },
+          { t: "مفيش فايدة من الكلام", ok: false, why: "استنتاج بيخلّيك متجاهل أرخص حل." }
+        ]},
+      { kind: "act", prompt: "إيه أفضل خطوة؟",
+        opts: [
+          { t: "تكلّمه بهدوء، وتقول الوقعة وأثرها، وتطلب وقت محدد ينتهي فيه الصوت", ok: true, why: "ملاحظة + أثر + طلب واضح: أنضف صيغة تفاوض." },
+          { t: "تشتكي للجهة فورًا", ok: false, why: "ممكن تكون خطوة لازمة بعدين، لكنها مش أول خطوة." },
+          { t: "تخبط على الحيطة كل مرة", ok: false, why: "بيحوّل الموضوع لعداوة من غير أي مكسب." }
+        ]}
+    ],
+    debrief: "الطلب الواضح بميعاد بيسد النقاش قبل ما يبدأ، والتصعيد بيبقى الخيار التاني مش الأول."
+  },
+  {
+    id: "s10",
+    title: "ابنك مش عايز يكمل دراسة",
+    level: 2,
+    situation: "ابنك قالك إنه عايز يسيب الدراسة ويتعلم صنعة. إنت شايف التعليم طريقه، وهو مصمم.",
+    steps: [
+      { kind: "obs", prompt: "إيه اللي حصل فعلًا؟",
+        opts: [
+          { t: "قال إنه عايز يسيب الدراسة ويتعلم صنعة، وقالها بصراحة", ok: true, why: "وقائع: كلام واضح، من غير تفسير لدوافعه." },
+          { t: "هو مش عايز يتعب", ok: false, why: "تفسير عن نيته، ومش مبني على حاجة." },
+          { t: "أنا فشلت في تربيته", ok: false, why: "حكم على نفسك بيقفل السمع." }
+        ]},
+      { kind: "interp", prompt: "إيه أنفع تفسير؟",
+        opts: [
+          { t: "قراره ممكن يكون مبني على معلومة ناقصة أو على تجربة صعبة في الدراسة", ok: true, why: "يفتح أسئلة بدل معركة." },
+          { t: "لازم أفرض رأيي عشان مصلحته", ok: false, why: "الفرض ممكن يخلّيه يمشي في السكة وهو خصمك فيها." },
+          { t: "هو بيعاند", ok: false, why: "نية مفترضة، وبتخليك تدخل في صراع إرادات." }
+        ]},
+      { kind: "act", prompt: "إيه أفضل خطوة؟",
+        opts: [
+          { t: "تسأله أسئلة مفتوحة عن اللي تعب فيه وإيه اللي جذبه في الصنعة، وتطلب منه خطة مكتوبة للاتنين", ok: true, why: "بيحوّل القرار لخطة قابلة للفحص، وبيخليه شريك فيها." },
+          { t: "تقرر بداله وتقوله «مفيش نقاش»", ok: false, why: "بيسد الكلام، ومبيمنعش القرار، بيأجله." },
+          { t: "تسيبه يعمل اللي عايزه من غير كلام", ok: false, why: "ترك من غير متابعة مش احترام، هو تخلي عن دورك." }
+        ]}
+    ],
+    debrief: "في القرارات اللي بتخص حد تاني، السؤال المفتوح والخطة المكتوبة بيفتحوا باب أحسن من الفرض والترك."
+  },
+  {
+    id: "s11",
+    title: "صاحبك بيطلب سلفة",
+    level: 2,
+    situation: "صاحبك طلب منك سلفة مبلغ كبير، وقال «محتاجها الأسبوع ده». إنت المبلغ ده محجوز لمصاريف البيت.",
+    steps: [
+      { kind: "obs", prompt: "إيه الملاحظة؟",
+        opts: [
+          { t: "طلب مبلغ محدد الأسبوع ده، والمبلغ محجوز عندك لمصاريف", ok: true, why: "وقائع: طلب ومبلغ والتزام قائم." },
+          { t: "هو بيعرف يستغل الناس", ok: false, why: "حكم على شخص من طلب واحد." },
+          { t: "لازم أساعده عشان صحاب", ok: false, why: "ده افتراض عن واجبك، مش ملاحظة." }
+        ]},
+      { kind: "interp", prompt: "إيه أنفع تفسير؟",
+        opts: [
+          { t: "طلبه حقيقي، وقدرتك محدودة، والرفض مش إهانة", ok: true, why: "بيفصل بين العلاقة وبين حدودك." },
+          { t: "لو رفضت هتخسر الصداقة", ok: false, why: "احتمال، بس مش لازم يحدد قرارك." },
+          { t: "لازم أقترض عشان أسلفه", ok: false, why: "ده حل بيضاعف المشكلة بدل ما يحلها." }
+        ]},
+      { kind: "act", prompt: "إيه أفضل رد؟",
+        opts: [
+          { t: "تقول له بوضوح إن المبلغ محجوز، وتعرض مبلغ أصغر تقدر عليه أو مساعدة مش فلوس", ok: true, why: "رفض واضح + بديل واقعي، بيحفظ العلاقة والالتزام." },
+          { t: "تسلفه وتسكت", ok: false, why: "بتكسب رضا لحظي وتخسر التزام البيت." },
+          { t: "تختفي أسبوع", ok: false, why: "الاختفاء رسالة، لكنها رسالة وحشة." }
+        ]}
+    ],
+    debrief: "الرفض الواضح مع بديل حقيقي أنضف من الرفض المؤجل، والفلوس مش مقياس الصداقة."
+  },
+  {
+    id: "s12",
+    title: "حد بيسألك رأيك في غايب",
+    level: 2,
+    situation: "في قعدة، حد قال: «إيه رأيك في فلان؟ أنا شايفه مش بيعمل حاجة». فلان مش موجود.",
+    steps: [
+      { kind: "obs", prompt: "إيه اللي حصل؟",
+        opts: [
+          { t: "حد طلب رأيك في واحد مش موجود، وبدأ برأي سلبي", ok: true, why: "وصف الموقف زي ما هو." },
+          { t: "هو بيكره فلان", ok: false, why: "نية مش معلنة." },
+          { t: "لازم أوافق عشان القعدة تحلو", ok: false, why: "ده افتراض اجتماعي مش ملاحظة." }
+        ]},
+      { kind: "interp", prompt: "إيه أنفع تفسير؟",
+        opts: [
+          { t: "الكلام عن غايب بيكبر لو حد شارك فيه، والسكوت أو التحويل بيقلله", ok: true, why: "بيربط سلوكك بالنتيجة." },
+          { t: "الرأي الصادق واجب دايمًا", ok: false, why: "الصدق مش إذن بالكلام في غايب." },
+          { t: "مفيش مشكلة، ده كلام عادي", ok: false, why: "ده تطبيع لسلوك ليه تكلفة." }
+        ]},
+      { kind: "act", prompt: "إيه أفضل رد؟",
+        opts: [
+          { t: "تقول: «معرفش تفاصيل شغله، ولو في حاجة تخصه الأفضل تتناقش معاه» وتحوّل الموضوع", ok: true, why: "بيسد الكلام في الغايب من غير مواجهة." },
+          { t: "توافق وتزود كمان", ok: false, why: "بتحمّل نفسك كلام مش هتقوله في وشه." },
+          { t: "تدافع عنه بقوة", ok: false, why: "ممكن تحوّل القعدة لمعركة، والهدف مش الانتصار له." }
+        ]}
+    ],
+    debrief: "قاعدة بسيطة: كلامك عن غايب هو كلام مش هتقوله في وشه. لو مش هتقوله، متقولهوش."
+  },
+  {
+    id: "s13",
+    title: "زميل بيقدّم شغلك باسمه",
+    level: 3,
+    situation: "في اجتماع، زميلك عرض شغل إنت عملت معظمه وقال «أنا عملت». المدير بيسأل أسئلة عليه.",
+    steps: [
+      { kind: "obs", prompt: "إيه اللي حصل فعلًا؟",
+        opts: [
+          { t: "عرض الشغل وقال إنه عمله، والشغل أكتره منك", ok: true, why: "وقائع: كلام + نسبة العمل." },
+          { t: "هو حرامي", ok: false, why: "وصف قاسي مش هيساعدك تتصرف، ومش لازم." },
+          { t: "المدير عارف الحقيقة", ok: false, why: "افتراض مش مبني على حاجة." }
+        ]},
+      { kind: "interp", prompt: "إيه أنفع تفسير؟",
+        opts: [
+          { t: "ممكن يكون نسي، أو حسّ إنه لازم يبان، وفي الحالتين الصح إن الشغل يتنسب صح", ok: true, why: "بيسيب مساحة للنية، وبيحط الهدف على النتيجة." },
+          { t: "لازم أوقفه قدام الكل", ok: false, why: "المواجهة العلنية بتخلي الحل صعب." },
+          { t: "أسكت وأعدّيها", ok: false, why: "السكوت بيثبّت النسبة الغلط." }
+        ]},
+      { kind: "act", prompt: "إيه أفضل خطوة؟",
+        opts: [
+          { t: "تضيف معلومات في الاجتماع بصيغة «في الجزء اللي أنا اشتغلت عليه…»، وتتكلم معاه بعدين بخصوص النسبة", ok: true, why: "بتصحح المعلومة من غير اتهام، وبتفتح تصحيح خاص بعدين." },
+          { t: "تسكت وتشتكي للمدير بعدين", ok: false, why: "الشكوى المتأخرة بتقرا كخصام مش كتصحيح." },
+          { t: "تتكلم معاه قدام الفريق", ok: false, why: "بتخلي التصحيح معركة، واللي هيخسر أكتر واحد." }
+        ]}
+    ],
+    debrief: "تصحيح النسبة بيبدأ بمعلومة في الوقت، وبيكمل بكلام خاص. الاتهام العلني بيخلي التصحيح مستحيل."
+  }
+);
+
+const KEY = 'rushd.v2';
+
+function blank(){ return {v:2, done:{}, answers:{}, unit:{}, scen:{}, days:{}, last:null, ws:{}, jr:{entries:[]}, wk:{}, log:[]}; }
+let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw){ const p = JSON.parse(raw); if (p && p.v === 2) S = Object.assign(blank(), p); } } catch(e){}
+function save(){
+  const d = new Date();
+  S.days[d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate()] = true;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+}
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function lessonById(id){ return ALL.find(l => l.id === id) || null; }
+function unitById(id){ return BY_ID[id] || null; }
+function unitsOf(level){ return level.units.map(unitById).filter(Boolean); }
+function levelLessons(level){ return unitsOf(level).reduce((a,u) => a.concat(u.lessons), []); }
+function doneCount(){ return ALL.filter(l => S.done[l.id]).length; }
+function pct(){ return Math.round(doneCount() / ALL.length * 100); }
+function nextLesson(){ return ALL.find(l => !S.done[l.id]) || ALL[0]; }
+function unitScore(id){ const u = S.unit[id]; return u && u.done ? u : null; }
+function unitPassed(id){ const u = unitScore(id); return !!(u && u.score >= u.total - 1); }
+function levelDone(level){ return unitsOf(level).every(u => unitPassed(u.id)); }
+function levelStarted(level){ const ls = levelLessons(level); return ls.some(l => S.done[l.id]) || unitsOf(level).some(u => S.unit[u.id]); }
+function currentLevel(){ return LEVELS.find(l => !levelDone(l)) || LEVELS[LEVELS.length - 1]; }
+function streak(){
+  let n = 0; const d = new Date();
+  for (let i = 0; i < 400; i++){
+    const k = d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+    if (S.days[k]) n++; else if (i > 0) break;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+function scenScore(id){ const s = S.scen[id]; return s && s.done ? s.score : null; }
+function greeting(){
+  const hr = new Date().getHours();
+  if (hr < 5) return 'سهران؟ خد تدريب قصير وخلاص';
+  if (hr < 12) return 'صباح الخير';
+  if (hr < 17) return 'نهارك سعيد';
+  if (hr < 21) return 'مساء الخير';
+  return 'وقت هادي للتفكير';
+}
+function ts(){ const n = new Date(); return n.toLocaleDateString('ar-EG') + ' ' + n.toLocaleTimeString('ar-EG', {hour:'2-digit', minute:'2-digit'}); }
+
+// ---------- الرئيسية ----------
+function screenHome(){
+  const lv = currentLevel();
+  const nl = nextLesson();
+  const tip = ALL[new Date().getDate() % ALL.length];
+  const sc = SCENARIOS.find(s => scenScore(s.id) === null) || SCENARIOS[0];
+  const passed = LEVELS.filter(l => levelDone(l)).length;
+  return `
+  <div class="card hero">
+    <div class="meta">${greeting()} · ${doneCount()} من ${ALL.length} درس</div>
+    <div class="big">أكاديمية رُشد</div>
+    <p>برنامج تدريب شخصي: مستويات، دروس قصيرة، حالات عملية، واختبار بعد كل وحدة.</p>
+    <div class="progressbar"><i style="width:${pct()}%"></i></div>
+    <div class="meta" style="margin-top:8px">${pct()}% من المنهج · ${passed} من ${LEVELS.length} مستويات مكتملة · سلسلة ${streak()} يوم</div>
+    <button class="btn block" data-go="#/lesson/${nl.id}">${doneCount() ? 'كمّل: ' : 'ابدأ: '}${esc(nl.title)}</button>
+  </div>
+
+  <h2 class="sec">الورشة</h2>
+  <div class="card">
+    <span class="pill gold">تمرين عملي</span>
+    <b style="display:block;margin-top:8px;font-size:15px">يوم في الورشة</b>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--muted)">8 بنود بتوصلك في يوم واحد ووقتك محدود: سلامة، مورد متأخر، شكوى، طلبات متكدسة، وتعديل قبل الصب. كل اختيار ليه نتيجة وتفسير، وفي الآخر تعيد اليوم بطريقة تانية.</p>
+    <button class="btn ghost small" style="margin-top:10px" data-go="#/workshop">ادخل الورشة</button>
+  </div>
+
+  <h2 class="sec">أدواتك</h2>
+  <div class="card">
+    <b style="font-size:15px">سجل القرارات</b>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--muted)">تكتب القرار بخطواته قبل ما تنفّذه، وتحدد تاريخ مراجعة، وبعدين تسجّل اللي حصل فعلًا.${jrDue().length ? ' عندك ' + jrDue().length + ' قرار مستني مراجعة.' : ''}</p>
+    <button class="btn ghost small" style="margin-top:10px" data-go="#/journal">افتح السجل</button>
+  </div>
+  <div class="card">
+    <b style="font-size:15px">المراجعة الأسبوعية</b>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--muted)">أرقام محسوبة من اللي عملته فعلًا في التطبيق، و4 أسئلة بتتحفظ كل أسبوع لوحده.</p>
+    <button class="btn ghost small" style="margin-top:10px" data-go="#/review">اعمل مراجعة</button>
+  </div>
+
+  <h2 class="sec">مستواك الحالي</h2>
+  <div class="card">
+    <div class="rowline">
+      <div><b style="font-size:15.5px">${esc(lv.title)} — ${esc(lv.sub)}</b>
+      <div class="meta">${esc(lv.goal)}</div></div>
+      <span class="pill">${levelDone(lv) ? 'مكتمل ✓' : levelStarted(lv) ? 'جارٍ' : 'جاهز'}</span>
+    </div>
+    ${unitsOf(lv).map(u => {
+      const uDone = u.lessons.filter(l => S.done[l.id]).length;
+      const s = unitScore(u.id);
+      return `<div class="urow" data-go="#/unit/${u.id}">
+        <i class="mico">${ICONS[u.id]}</i>
+        <div class="t"><b>${esc(u.title)}</b><small>${uDone}/${u.lessons.length} دروس · ${s ? 'اختبار ' + s.score + '/' + s.total : 'اختبار الوحدة لسه'}</small></div>
+        <span class="chev">‹</span>
+      </div>`;
+    }).join('')}
+  </div>
+
+  <h2 class="sec">تدريب قراءة المواقف</h2>
+  <div class="card">
+    <span class="pill gold">حالة ${SCENARIOS.indexOf(sc) + 1} من ${SCENARIOS.length}</span>
+    <b style="display:block;margin-top:8px;font-size:15px">${esc(sc.title)}</b>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--muted)">${esc(sc.situation.slice(0, 110))}…</p>
+    <button class="btn ghost small" style="margin-top:10px" data-go="#/scenario/${sc.id}">${scenScore(sc.id) === null ? 'ابدأ الحالة' : 'أعد الحالة'}</button>
+  </div>
+
+  <h2 class="sec">تمرين اليوم</h2>
+  <div class="card">
+    <span class="pill gold">${esc(tip.modTitle)}</span>
+    <p style="margin:8px 0 0;font-size:14.5px">${esc(tip.exercise)}</p>
+    <button class="btn ghost small" style="margin-top:10px" data-go="#/lesson/${tip.id}">افتح الدرس</button>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <b style="font-size:14.5px">خريطة التطبيق</b>
+    <p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">إيه اللي موجود دلوقتي، وإيه اللي قادم في نفس الملف، وإيه اللي محتاج إعداد خارجي، وإيه اللي مستبعد وليه.</p>
+    <button class="btn ghost small" style="margin-top:10px" data-go="#/plan">افتح الخريطة</button>
+  </div>
+
+  <div class="stat" style="margin-top:16px">
+    <div><b>${doneCount()}</b><span>درس</span></div>
+    <div><b>${Object.keys(S.unit).filter(unitPassed).length}</b><span>اختبار وحدة مجتاز</span></div>
+    <div><b>${SCENARIOS.filter(s => scenScore(s.id) !== null).length}</b><span>حالة محلولة</span></div>
+  </div>`;
+}
+
+// ---------- المنهج ----------
+function screenCurriculum(){
+  const q = (S._q || '').trim();
+  const match = l => !q || (l.title + ' ' + l.idea + ' ' + l.exercise + ' ' + l.modTitle).indexOf(q) > -1;
+  const hits = ALL.filter(match).length;
+  return `<h2 class="sec">${q ? 'نتايج البحث (' + hits + ')' : 'المنهج (' + LEVELS.length + ' مستويات · ' + ALL.length + ' درس)'}</h2>
+  ${q && !hits ? '<div class="empty">مفيش درس فيه الكلمة دي</div>' : ''}
+  ${LEVELS.map((lv, li) => `
+    <div class="mod">
+      <div class="rowline">
+        <div><h3 style="margin:0">${esc(lv.title)} — ${esc(lv.sub)}</h3>
+        <div class="meta">${esc(lv.goal)}</div></div>
+        <span class="pill ${levelDone(lv) ? '' : 'gold'}">${levelDone(lv) ? 'مكتمل ✓' : 'مستوى ' + (li+1)}</span>
+      </div>
+      ${unitsOf(lv).map(u => {
+        const ls = u.lessons.filter(match);
+        if (!ls.length) return '';
+        return `<div class="unitblock">
+          <div class="uhead"><i class="mico">${ICONS[u.id]}</i><b>${esc(u.title)}</b><span class="meta">${u.lessons.filter(l => S.done[l.id]).length}/${u.lessons.length}</span></div>
+          <div class="meta" style="margin:2px 0 4px">${esc(u.about)}</div>
+          ${ls.map(l => `<div class="lesson-row ${S.done[l.id] ? 'done' : ''}" data-go="#/lesson/${l.id}">
+            <div class="num">${S.done[l.id] ? '✓' : l.n}</div>
+            <div class="t"><b>${esc(l.title)}</b><small>${l.mins} دقايق${S.answers[l.id] ? ' · تمرين محفوظ' : ''}</small></div>
+            <div class="chev">‹</div>
+          </div>`).join('')}
+          ${q ? '' : `<div class="lesson-row exam ${unitPassed(u.id) ? 'done' : ''}" data-go="#/unit/${u.id}">
+            <div class="num">${unitPassed(u.id) ? '✓' : '؟'}</div>
+            <div class="t"><b>اختبار الوحدة</b><small>${unitScore(u.id) ? 'نتيجتك ' + unitScore(u.id).score + '/' + unitScore(u.id).total : u.quiz.length + ' أسئلة · ٣ دقايق'}</small></div>
+            <div class="chev">‹</div>
+          </div>`}
+        </div>`;
+      }).join('')}
+    </div>`).join('')}`;
+}
+
+// ---------- درس ----------
+function screenLesson(id){
+  const l = lessonById(id);
+  if (!l) return '<div class="empty">الدرس مش موجود</div>';
+  const a = S.answers[id] || null;
+  return `<div class="lesson-body">
+    <span class="pill">${esc(l.modTitle)}</span>
+    <h1>${esc(l.title)}</h1>
+    <div class="meta">${l.mins} دقايق قراءة · درس ${l.n} من ${ALL.length}</div>
+    <div class="block"><h4>الفكرة</h4><p>${esc(l.idea)}</p></div>
+    <div class="block"><h4>مثال</h4><div class="quote">${esc(l.example)}</div></div>
+    <div class="block"><h4>خطوات عملية</h4><ol>${l.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+    <div class="block">
+      <h4>التمرين</h4>
+      <p>${esc(l.exercise)}</p>
+      <textarea id="ans" placeholder="اكتب هنا… الكلام اللي بتكتبه بيتحفظ على تليفونك بس.">${a ? esc(a.text) : ''}</textarea>
+      <div class="meta" style="margin-top:4px">${esc(l.hint)}</div>
+      <button class="btn block" data-act="save" data-id="${id}">احفظ التمرين</button>
+      <div class="saved" id="saved">${a ? 'محفوظ · آخر تحديث ' + esc(a.ts) : ''}</div>
+    </div>
+    <div class="block"><div class="quote">${esc(l.takeaway)}</div></div>
+    <button class="btn block" data-act="done" data-id="${id}">${S.done[id] ? 'تم إنهاء الدرس ✓ (اضغط للتراجع)' : 'خلّصت الدرس'}</button>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn ghost small" style="flex:1" data-go="#/unit/${l.mod}">اختبار الوحدة</button>
+      <button class="btn ghost small" style="flex:1" data-go="#/curriculum">المنهج</button>
+    </div>
+    <div class="foot">${esc(l.credit)}</div>
+  </div>`;
+}
+
+// ---------- اختبار الوحدة ----------
+function screenUnit(id){
+  const u = unitById(id);
+  if (!u) return '<div class="empty">الوحدة مش موجودة</div>';
+  const st = S.unit[id] || {picks:{}};
+  const picks = st.picks || {};
+  const answered = Object.keys(picks).length;
+  const score = u.quiz.reduce((n, q, i) => n + (picks[i] === q.a ? 1 : 0), 0);
+  const finished = answered === u.quiz.length && u.quiz.length > 0;
+  return `<div class="lesson-body">
+    <span class="pill">اختبار وحدة</span>
+    <h1>${esc(u.title)}</h1>
+    <div class="meta">${u.quiz.length} أسئلة · النجاح ${u.quiz.length - 1} من ${u.quiz.length} · ${answered}/${u.quiz.length} تم</div>
+    ${(() => { const cs = [...new Set(u.lessons.map(l => l.credit).filter(Boolean))]; return cs.length ? '<div class="note" style="margin-top:8px;font-size:12.5px">مصادر الوحدة: ' + cs.map(c => esc(c)).join(' · ') + '</div>' : ''; })()}
+    ${unitScore(id) ? `<div class="note" style="margin-top:12px">نتيجتك السابقة: ${unitScore(id).score}/${unitScore(id).total}${unitPassed(id) ? ' — اجتزت الاختبار ✓' : ' — محتاج مراجعة'}</div>` : ''}
+    ${u.quiz.map((q, i) => {
+      const chosen = picks[i];
+      return `<div class="q">
+        <p class="stem">${i+1}. ${esc(q.q)}</p>
+        ${q.opts.map((o, j) => {
+          let cls = '';
+          if (chosen != null){ if (j === q.a) cls = 'ok'; else if (j === chosen) cls = 'no'; }
+          return `<button class="opt ${cls}" data-act="unitpick" data-id="${id}" data-i="${i}" data-j="${j}" ${chosen != null ? 'disabled' : ''}>${esc(o)}</button>`;
+        }).join('')}
+        <p class="why ${chosen != null ? 'show' : ''}">${esc(q.why)}</p>
+      </div>`;
+    }).join('')}
+    ${finished ? `<div class="card" style="margin-top:6px">
+        <b style="font-size:16px">النتيجة: ${score} من ${u.quiz.length}</b>
+        <p style="margin:6px 0 0;font-size:14px">${score >= u.quiz.length - 1 ? 'اجتزت الاختبار — الوحدة اتسجلت مكتملة. كمّل للوحدة اللي بعدها.' : 'محتاج مراجعة. اقرأ الدروس تاني وجرّب الاختبار من جديد.'}</p>
+      </div>
+      <button class="btn block" data-act="unitretry" data-id="${id}">${score >= u.quiz.length - 1 ? 'أعد الاختبار (اختياري)' : 'أعد الاختبار'}</button>` : ''}
+    <button class="btn ghost block" data-go="#/curriculum">رجوع للمنهج</button>
+  </div>`;
+}
+
+// ---------- التدريب ----------
+function screenTraining(){
+  const done = SCENARIOS.filter(s => scenScore(s.id) !== null).length;
+  return `<h2 class="sec">تدريب قراءة المواقف (${done}/${SCENARIOS.length})</h2>
+  <div class="card">
+    <b style="font-size:15px">سجل القرارات</b>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--muted)">قرار بخطواته وتاريخ مراجعة، وبعده تسجيل اللي حصل فعلًا.</p>
+    <button class="btn ghost small" style="margin-top:10px" data-go="#/journal">افتح السجل</button>
+  </div>
+  <div class="card">
+    <b style="font-size:15px">المراجعة الأسبوعية</b>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--muted)">أرقام من نشاطك الحقيقي، و4 أسئلة بتتحفظ كل أسبوع.</p>
+    <button class="btn ghost small" style="margin-top:10px" data-go="#/review">اعمل مراجعة</button>
+  </div>
+  <div class="card">
+    <span class="pill gold">الورشة</span>
+    <b style="display:block;margin-top:8px;font-size:15px">يوم في الورشة</b>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--muted)">8 بنود في يوم واحد، 240 دقيقة انتباه، و4 مؤشرات بتتحرك مع كل اختيار. تمرين على الأولويات والقرار تحت الوقت.</p>
+    <button class="btn ghost small" style="margin-top:10px" data-go="#/workshop">ادخل الورشة</button>
+  </div>
+  <div class="note">كل حالة ٣ خطوات: إيه اللي حصل فعلًا، إيه الاحتمالات، وإيه أنسب خطوة. مفيش قراءة أفكار هنا، فيه تدريب على الفصل بين الملاحظة والتفسير.</div>
+  ${SCENARIOS.map(s => {
+    const sc = scenScore(s.id);
+    return `<div class="card">
+      <div class="rowline">
+        <div><b style="font-size:15px">${esc(s.title)}</b>
+        <div class="meta">${s.steps.length} خطوات · مستوى ${s.level === 3 ? 'متقدم' : 'أساسي'}</div></div>
+        <span class="pill ${sc === null ? 'gold' : ''}">${sc === null ? 'جديدة' : sc + '/' + s.steps.length}</span>
+      </div>
+      <p style="margin:8px 0 0;font-size:14px;color:var(--muted)">${esc(s.situation)}</p>
+      <button class="btn ghost small" style="margin-top:10px" data-go="#/scenario/${s.id}">${sc === null ? 'ابدأ الحالة' : 'افتح الحالة'}</button>
+    </div>`;
+  }).join('')}`;
+}
+
+function screenScenario(id){
+  const s = SCENARIOS.find(x => x.id === id);
+  if (!s) return '<div class="empty">الحالة مش موجودة</div>';
+  const st = S.scen[id] || {i:0, picks:{}, score:0, done:false};
+  const picks = st.picks || {};
+  const idx = st.done ? s.steps.length : (st.i || 0);
+  return `<div class="lesson-body">
+    <span class="pill">حالة عملية</span>
+    <h1>${esc(s.title)}</h1>
+    <div class="block"><h4>الموقف</h4><div class="quote">${esc(s.situation)}</div></div>
+    ${s.steps.slice(0, idx).map((step, i) => {
+      const p = picks[i];
+      const o = step.opts[p];
+      return `<div class="q">
+        <p class="stem">${i+1}. ${esc(step.prompt)}</p>
+        <div class="opt ${o.ok ? 'ok' : 'no'}" style="cursor:default">${esc(o.t)}</div>
+        <p class="why show">${esc(o.why)}</p>
+      </div>`;
+    }).join('')}
+    ${st.done ? `<div class="card" style="margin-top:12px">
+        <b style="font-size:16px">نتيجتك: ${st.score} من ${s.steps.length}</b>
+        <p style="margin:8px 0 0;font-size:14px">${esc(s.debrief)}</p>
+      </div>
+      <button class="btn block" data-act="scenrestart" data-id="${id}">أعد الحالة</button>
+      <button class="btn ghost block" data-go="#/training">باقي الحالات</button>`
+      : `<div class="q">
+        <p class="stem">${idx+1}. ${esc(s.steps[idx].prompt)}</p>
+        ${s.steps[idx].opts.map((o, j) => `<button class="opt" data-act="scenpick" data-id="${id}" data-j="${j}">${esc(o.t)}</button>`).join('')}
+      </div>
+      <div class="meta">خطوة ${idx+1} من ${s.steps.length}</div>`}
+  </div>`;
+}
+
+// ---------- تقدّمي ----------
+function screenProgress(){
+  const ans = ALL.filter(l => S.answers[l.id]);
+  return `<h2 class="sec">تقدّمي</h2>
+  <div class="stat">
+    <div><b>${doneCount()}</b><span>درس مكتمل</span></div>
+    <div><b>${Object.keys(S.unit).filter(unitPassed).length}</b><span>اختبار وحدة مجتاز</span></div>
+    <div><b>${streak()}</b><span>يوم متتابع</span></div>
+  </div>
+  <h2 class="sec">المستويات</h2>
+  ${LEVELS.map(lv => `<div class="card">
+    <div class="rowline"><div><b style="font-size:14.5px">${esc(lv.title)} — ${esc(lv.sub)}</b>
+    <div class="meta">${unitsOf(lv).map(u => esc(UNIT_SHORT[u.id] || u.title.split(' ')[0]) + ': ' + (unitPassed(u.id) ? 'مكتمل' : unitScore(u.id) ? unitScore(u.id).score + '/' + unitScore(u.id).total : 'لسه')).join(' · ')}</div></div>
+    <span class="pill ${levelDone(lv) ? '' : 'gold'}">${levelDone(lv) ? 'مكتمل ✓' : 'جارٍ'}</span></div>
+  </div>`).join('')}
+  <h2 class="sec">آخر إجاباتك</h2>
+  ${ans.length ? ans.slice().reverse().map(l => `<div class="card">
+      <div class="meta">${esc(l.modTitle)} · ${esc(S.answers[l.id].ts)}</div>
+      <b style="font-size:14.5px">${esc(l.title)}</b>
+      <div class="ans">${esc(S.answers[l.id].text)}</div>
+    </div>`).join('') : '<div class="empty">لسه مفيش تمارين مكتوبة</div>'}
+  <h2 class="sec">نقل تقدّمك</h2>
+  <div class="card">
+    <p style="margin:0;font-size:13.5px;color:var(--muted)">تقدّمك محفوظ جوه متصفح التلفون. لو فتحت نسخة تانية من ملف رُشد، التقدّم مش بينتقل لوحده: خد نسخة احتياطية من النسخة القديمة، والصقها هنا.</p>
+    <button class="btn ghost small" style="margin-top:10px" data-act="bkpexport">نسخة احتياطية</button>
+    <button class="btn ghost small" style="margin-top:10px" data-act="bkpimport">استيراد نسخة</button>
+    ${bkpCard()}
+  </div>
+  <button class="btn ghost block" data-act="reset">مسح كل البيانات من التليفون</button>
+  <div class="foot">كل حاجة محفوظة على جهازك بس، مفيش حساب ولا سيرفر.</div>`;
+}
+
+// ---------- المصادر ----------
+function screenSources(){
+  const card = s => `<div class="src">
+    <b>${esc(s.title)}</b>
+    <small>${esc(s.by)}</small>
+    <small style="margin-top:6px">${esc(s.note)}</small>
+    ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label || s.url)} ↗</a>` : ''}
+  </div>`;
+  return `<h2 class="sec">المصادر</h2>
+  <div class="note">الدروس مكتوبة بصياغة جديدة، ومفيش نسخ كاملة من أي كتاب جوه التطبيق، ومفيش أي تدريب عملياتي أو أمني أو عسكري.</div>
+  <h2 class="sec">مصادر استُخدمت فعلًا في صياغة الدروس</h2>
+  ${SOURCES_USED.map(card).join('')}
+  <h2 class="sec">كتب للاستزادة (لسه للقراءة، مش مصدر مباشر للدروس)</h2>
+  ${SOURCES_READING.map(card).join('')}
+  <h2 class="sec">برامج تدريب معروفة (للاستزادة، مش شراكة ولا اعتماد)</h2>
+  ${PROGRAMS.map(p => `<div class="src">
+    <b>${esc(p.title)}</b>
+    <small>${esc(p.note)}</small>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)} ↗</a>
+  </div>`).join('')}
+  <div class="card">
+    <b style="font-size:14px">حدود البرنامج</b>
+    <p style="margin:6px 0 0;font-size:13.5px">ده برنامج تدريب شخصي، مش تابع لأي أكاديمية أو جهة رسمية، ومفيش فيه أي محتوى عملياتي أو أمني أو عسكري. ومش بديل عن استشارة نفسية أو طبية.</p>
+  </div>`;
+}
+
+// ---------- تنقّل ----------
+function parse(){
+  const h = (location.hash || '#/home').replace(/^#\/?/, '');
+  const p = h.split('/');
+  return {name: p[0] || 'home', arg: p[1] || ''};
+}
+function render(){
+  const r = parse();
+  let html = '';
+  if (r.name === 'lesson') html = screenLesson(r.arg);
+  else if (r.name === 'unit') html = screenUnit(r.arg);
+  else if (r.name === 'curriculum') html = screenCurriculum();
+  else if (r.name === 'training') html = screenTraining();
+  else if (r.name === 'scenario') html = screenScenario(r.arg);
+  else if (r.name === 'workshop') html = screenWorkshop();
+  else if (r.name === 'workday') html = screenWorkday();
+  else if (r.name === 'plan') html = screenPlan();
+  else if (r.name === 'journal') html = screenJournal(r.arg);
+  else if (r.name === 'review') html = screenReview();
+  else if (r.name === 'progress') html = screenProgress();
+  else if (r.name === 'sources') html = screenSources();
+  else html = screenHome();
+  document.getElementById('view').innerHTML = html;
+  bkpWire();
+  const cur = r.name === 'lesson' || r.name === 'unit' ? 'curriculum'
+    : (r.name === 'scenario' || r.name === 'workshop' || r.name === 'workday') ? 'training'
+    : (r.name === 'plan' || r.name === 'review') ? 'progress'
+    : r.name === 'journal' ? 'training' : r.name;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === cur));
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', function(ev){
+  const go = ev.target.closest('[data-go]');
+  if (go){ location.hash = go.getAttribute('data-go'); return; }
+  const b = ev.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.getAttribute('data-act');
+  const id = b.getAttribute('data-id');
+  if (act === 'save'){
+    const ta = document.getElementById('ans');
+    const text = ta.value.trim();
+    S.answers[id] = {text: text, ts: ts()};
+    S.last = id; save();
+    document.getElementById('saved').textContent = text ? 'اتحفظ ✓ ' + S.answers[id].ts : 'فاضي — اكتب حاجة الأول';
+  }
+  if (act === 'done'){
+    if (S.done[id]) delete S.done[id]; else { S.done[id] = true; S.last = id; }
+    if (S.done[id]) logAdd('lesson', id);
+    save(); render();
+  }
+  if (act === 'unitpick'){
+    const i = +b.getAttribute('data-i'), j = +b.getAttribute('data-j');
+    const u = unitById(id);
+    const st = S.unit[id] || {picks:{}};
+    st.picks = st.picks || {};
+    if (st.picks[i] != null) return;
+    st.picks[i] = j;
+    const answered = Object.keys(st.picks).length;
+    if (answered === u.quiz.length){
+      st.done = true;
+      st.score = u.quiz.reduce((n, q, k) => n + (st.picks[k] === q.a ? 1 : 0), 0);
+      st.total = u.quiz.length;
+      st.ts = ts();
+      logAdd('unit', id);
+    }
+    S.unit[id] = st; save(); render();
+  }
+  if (act === 'unitretry'){
+    S.unit[id] = {picks:{}}; save(); render();
+  }
+  if (act === 'scenpick'){
+    const s = SCENARIOS.find(x => x.id === id);
+    const j = +b.getAttribute('data-j');
+    const st = S.scen[id] || {i:0, picks:{}, score:0, done:false};
+    const step = st.i || 0;
+    st.picks[step] = j;
+    if (s.steps[step].opts[j].ok) st.score = (st.score || 0) + 1;
+    st.i = step + 1;
+    if (st.i >= s.steps.length) st.done = true;
+    if (st.done) logAdd('scenario', id);
+    S.scen[id] = st; save(); render();
+  }
+  if (act === 'scenrestart'){
+    S.scen[id] = {i:0, picks:{}, score:0, done:false}; save(); render();
+  }
+  if (act === 'wsstart'){
+    const st = wsStore();
+    if (st.run.done || st.run.i >= WORKSHOP.items.length){ st.run = wsBlank(); }
+    save(); location.hash = '#/workday'; render();
+  }
+  if (act === 'wspick'){
+    const st = wsStore(); const run = st.run;
+    const it = WORKSHOP.items.find(x => x.id === id);
+    const j = +b.getAttribute('data-j');
+    if (!it || run.picks[it.id] != null) return;
+    const o = it.opts[j];
+    run.picks[it.id] = j;
+    run.spent += o.min;
+    Object.keys(o.eff).forEach(k => { run.eff[k] = wsClamp((run.eff[k] || 50) + o.eff[k]); });
+    save(); render();
+  }
+  if (act === 'wsnext'){
+    const st = wsStore(); const run = st.run;
+    run.i = (run.i || 0) + 1;
+    if (run.i >= WORKSHOP.items.length){ run.done = true; }
+    if (run.spent >= WORKSHOP.budget){ run.done = true; run.late = true; }
+    if (run.done){
+      st.last = { score: wsScore(run), spent: run.spent, late: !!run.late, ts: ts() };
+      st.runs = (st.runs || 0) + 1;
+      logAdd('workshop', '');
+    }
+    save(); render();
+  }
+  if (act === 'wsrestart'){
+    const st = wsStore();
+    st.run = wsBlank();
+    save(); location.hash = '#/workday'; render();
+  }
+  if (act === 'wsnew'){
+    const st = wsStore();
+    st.run = wsBlank();
+    save(); location.hash = '#/workday'; render();
+  }
+  if (act === 'bkpexport'){ bkp = 'export'; bkpMsg = ''; render(); }
+  if (act === 'bkpimport'){ bkp = 'import'; bkpMsg = ''; render(); }
+  if (act === 'bkpdo'){
+    const ta = document.getElementById('bkp');
+    const txt = ta ? ta.value.trim() : '';
+    let ok = false, msg = '';
+    try {
+      const p = JSON.parse(txt);
+      if (p && p.v === 2 && p.done && typeof p.done === 'object'){
+        S = Object.assign(blank(), p); save(); ok = true;
+        msg = 'تم الاستيراد: ' + Object.keys(S.done).length + ' درس مكتمل، و' + Object.keys(S.answers || {}).length + ' تمرين محفوظ.';
+      } else msg = 'النص ده مش نسخة رُشد صالحة.';
+    } catch(e){ msg = 'النص مش JSON صالح. جرّب تنزّل ملف النسخة من النسخة التانية وترفعه هنا.'; }
+    bkp = ok ? null : 'import'; bkpMsg = msg; render();
+  }
+  if (act === 'jrsave'){
+    const title = ((document.getElementById('jtitle') || {}).value || '').trim();
+    if (!title){ S._jrErr = 'اكتب القرار في جملة الأول.'; save(); render(); return; }
+    const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    const e = { id: 'j' + Date.now(), ts: ts(), title: title, problem: g('jproblem'), alts: g('jalts'), evidence: g('jevidence'), cost: g('jcost'), reviewOn: g('jreview') || addDaysStr(14), reviewed: null };
+    jrEntries().unshift(e);
+    logAdd('jr', e.id);
+    S._jrErr = '';
+    save(); location.hash = '#/journal'; render();
+  }
+  if (act === 'jrreviewdo'){
+    const e = jrEntries().find(x => x.id === id);
+    if (!e) return;
+    const out = ((document.getElementById('joutcome') || {}).value || '').trim();
+    if (!out){ return; }
+    const again = (document.getElementById('jagain') || {}).value || '';
+    e.reviewed = { on: todayStr(), outcome: out, again: again };
+    logAdd('jreview', id);
+    save(); render();
+  }
+  if (act === 'jrdel'){
+    if (confirm('تمسح القرار ده؟')){ S.jr.entries = jrEntries().filter(x => x.id !== id); save(); location.hash = '#/journal'; render(); }
+  }
+  if (act === 'wrsave'){
+    const key = weekStartStr();
+    const vals = [].slice.call(document.querySelectorAll('textarea.wr')).map(t => t.value.trim());
+    S.wk = S.wk || {};
+    S.wk[key] = { a: vals, ts: ts() };
+    S._wrMsg = 'اتحفظت مراجعة الأسبوع ده ✓';
+    save(); render();
+  }
+  if (act === 'reset'){
+    if (confirm('هتمسح كل الدروس والتمارين والاختبارات من التليفون. متأكد؟')){
+      S = blank(); save(); render();
+    }
+  }
+});
+
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => { location.hash = btn.dataset.go; });
+});
+window.addEventListener('hashchange', render);
+const si = document.getElementById('q');
+si.addEventListener('input', () => {
+  S._q = si.value;
+  if (parse().name !== 'curriculum') location.hash = '#/curriculum'; else render();
+});
+render();
+
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
